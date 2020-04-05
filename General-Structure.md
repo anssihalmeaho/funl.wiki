@@ -1,5 +1,4 @@
-# Language
-## General structure
+# General structure
 FunL source file implements module (namespace) which is defined to namespace block:
 
     ns <module>
