@@ -1,11 +1,3 @@
-# Language
-## General structure
-FunL is dynamically typed, functional programming language.
-FunL source file implements module (namespace) which is defined to namespace block:
+# Content
 
-`ns <module>
- <symbol> = <expression>
- <symbol> = <expression>
- ...
-endns
-` 
+* [General structure](https://github.com/anssihalmeaho/funl/wiki/General-Structure)
