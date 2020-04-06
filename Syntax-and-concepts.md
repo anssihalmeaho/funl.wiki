@@ -71,4 +71,15 @@ list | immutable sequential list collection
 chan | channel value
 external procedure | procedure or function implmented with Go
 opaque value | transparent value which implementation is visible in external procedure
- 
+
+# Comments
+There are two ways for commenting in code:
+* line comments
+* multiline comments
+
+```
+# this is line comment
+/* this is
+   multiline
+   comment */
+```
