@@ -32,4 +32,20 @@ Symbols of imported namespace are accessed by using dot-notation:
 
     <module-name>.<symbol>
 
+# Let definition
+Let definition evaluates expression and assigns result value to symbol in current scope.
+
+    <symbol> = <expression>
+
+No other let definition with same symbol can exist in same scope.
+
+# Symbol / Symbol Path
+Symbol consists of alphanumeric characters and in addition "_" and "-" characters.
+Symbol path is several symbols separated with dot.
+
+# Expression
+Expression can be:
+* Symbol, Symbol Path
+* Value
+* Operator call
 
