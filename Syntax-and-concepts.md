@@ -49,3 +49,10 @@ Expression can be:
 * Value
 * Operator call
 
+Expression can be evaluated and result is:
+Expression | Evaluation method
+---------- | -----------------
+Symbol/, Symbol Path | Reading value for symbol from related scope
+Value | No need for evaluation, value itself is result
+Operator call | Operator call is executed and resulting value is result
+
