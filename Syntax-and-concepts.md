@@ -52,7 +52,23 @@ Expression can be:
 Expression can be evaluated and result is:
 Expression | Evaluation method
 ---------- | -----------------
-Symbol/, Symbol Path | Reading value for symbol from related scope
+Symbol, Symbol Path | Reading value for symbol from related scope
 Value | No need for evaluation, value itself is result
 Operator call | Operator call is executed and resulting value is result
 
+# Values
+There are following types of values:
+Value | Description
+----- | -----------
+int | integer values, for example 10
+float | floating point value, for example 10.0 or 0.5
+boolean | boolean value, possible value: true, false
+string | for example 'this is string'
+function | function value, for example func(x) plus(x 10) end
+procedure | procedure value, for example proc(x) plus(x 10) end
+map | immutable associative key value collection
+list | immutable sequential list collection
+chan | channel value
+external procedure | procedure or function implmented with Go
+opaque value | transparent value which implementation is visible in external procedure
+ 
