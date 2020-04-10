@@ -72,6 +72,22 @@ chan | channel value
 external procedure | procedure or function implmented with Go
 opaque value | transparent value which implementation is visible in external procedure
 
+# Operators
+Operator call takes zero or more arguments (expressions). Argument expressions
+may or may not be evaluated by operator.
+
+    <operator>(<expression> <expression> ...)
+    <operator>()
+
+There are following operators: 
+
+operator | description
+-------- | -----------
+add | Adds value(s) in the front of the list
+and | Performs logical and -operation for arguments
+append | Appends value(s) to the end of the list
+
+
 # Comments
 There are two ways for commenting in code:
 * line comments
