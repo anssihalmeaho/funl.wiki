@@ -110,7 +110,7 @@ help | Provides language help
 if | Conditional evaluation
 imp | Imports module as map
 in | Returns if item is in list/map/string
-ind | Location of item in list/string
+ind | Get item in list/string located in certain index
 keys | All keys of map as list
 keyvals | All key-value pairs of map as list
 last | Last item in list
