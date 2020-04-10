@@ -69,7 +69,7 @@ procedure | procedure value, for example proc(x) plus(x 10) end
 map | immutable associative key value collection
 list | immutable sequential list collection
 chan | channel value
-external procedure | procedure or function implmented with Go
+external procedure | procedure or function implemented with Go
 opaque value | transparent value which implementation is visible in external procedure
 
 # Operators
@@ -103,7 +103,8 @@ extend | Concatenates several lists to one
 find | Finds item in list or string
 float | Constructs float value
 ge | Greater than or equal comparison
-getl | Gets value for given key from map
+get | Gets value for given key from map
+getl | Similar to get (check help for details)
 gt | Greater than comparison
 head | Gets head of list
 help | Provides language help
