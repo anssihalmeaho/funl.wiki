@@ -86,7 +86,65 @@ operator | description
 add | Adds value(s) in the front of the list
 and | Performs logical and -operation for arguments
 append | Appends value(s) to the end of the list
-
+argslist | Returns list of arguments given to current func/proc call
+call | Calls function or procedure
+case | Matches value and returns corresponding value
+chan | Creates channel
+cond | Multiway conditional expression (multiway if)
+conv | Type conversion
+del | Deletes value from map (new map returned)
+dell | Similar to del (check help for details)
+div | Arithmetic division
+empty | Tells whether list/map is empty
+eq | Compares values (true if same)
+error | Generates runtime error
+eval | Evaluates expressions (given as string) to value
+extend | Concatenates several lists to one
+find | Finds item in list or string
+float | Constructs float value
+ge | Greater than or equal comparison
+getl | Gets value for given key from map
+gt | Greater than comparison
+head | Gets head of list
+help | Provides language help
+if | Conditional evaluation
+imp | Imports module as map
+in | Returns if item is in list/map/string
+ind | Location of item in list/string
+keys | All keys of map as list
+keyvals | All key-value pairs of map as list
+last | Last item in list
+le | Less than or equal comparison
+len | Length of list/map/string
+let | Let-definition by using operator
+list | Creates list
+lt | Less than  comparison
+map | Creates map
+minus | Arithmetic subtraction
+mod | Modulo operation
+mul | Arithmetic multiplication
+name | String representation of symbol given as argument
+not | Logical not
+or | Logical or
+plus | Arithmetic sum
+print | Prints to screen/stdout (debug purpose)
+put | Puts key-value pair to map
+recv | Receives value from channel
+rest | Rest of the list (excluding head)
+reverse | List in reverse order
+rrest | List without its last item
+select | Receives input value from any of several channels
+send | Sends value to channel
+slice | "slice" (sub-list/sub-string) of list/string 
+spawn | Starts fiber
+split | List of substrings splitted by separator string
+sprintf | Formatting to string
+str | String representation of value
+symval | Returns value represented by symbol name
+try | Catches runtime error
+type | Returns type of value
+vals | All values of map as list
+while | Similar to call -operator used for tail call optimization
 
 # Comments
 There are two ways for commenting in code:
