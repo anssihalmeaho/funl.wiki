@@ -127,7 +127,7 @@ mul | Arithmetic multiplication
 name | String representation of symbol given as argument
 not | Logical not
 or | Logical or
-plus | Arithmetic sum
+plus | Arithmetic sum or strings concatenation
 print | Prints to screen/stdout (debug purpose)
 put | Puts key-value pair to map
 recv | Receives value from channel
