@@ -18,7 +18,7 @@ Example module:
     # symbol my-example contains string value
     my-example = 'some text...'
     
-    # just some test function which gives sum ofs two parameters 
+    # just some test function which gives sum of two parameters 
     my-adder = proc(a b)
       plus(a b)
     end
