@@ -75,13 +75,13 @@ Type | Description
 ---- | -----------
 int | integer values, for example 10
 float | floating point value, for example 10.0 or 0.5
-boolean | boolean value, possible value: true, false
+bool | boolean value, possible value: true, false
 string | for example 'this is string'
 function | function value, for example func(x) plus(x 10) end
 procedure | procedure value, for example proc(x) plus(x 10) end
 map | immutable associative key value collection
 list | immutable sequential list collection
-chan | channel value
+channel | channel value
 external procedure | procedure or function implemented with Go
 opaque value | transparent value which implementation is visible in external procedure
 
