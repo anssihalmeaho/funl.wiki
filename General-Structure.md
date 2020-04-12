@@ -1,4 +1,7 @@
 # General structure
+
+FunL source files extension is assumed to be ".fnl".
+
 FunL source file implements module (namespace) which is defined to namespace block:
 
     ns <module>
