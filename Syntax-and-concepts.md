@@ -3,9 +3,11 @@ Namespace defines scope in which symbols are visible. Namespaces can be on "glob
 Global level namespace is defined like:
 
     ns <symbol>
-      <import-definition / let-definition>
-      <import-definition / let-definition>
-      ...
+    
+    <import-definition / let-definition>
+    <import-definition / let-definition>
+    ...
+    
     endns
 
 Example:
