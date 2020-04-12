@@ -46,10 +46,15 @@ Let definition evaluates expression and assigns result value to symbol in curren
 
 No other let definition with same symbol can exist in same scope.
 
-# Symbol / Symbol Path
+# Symbol
 Symbol consists of alphanumeric characters and in addition "_" and "-" characters.
+Symbols are given in:
+1. let definitions (my-num = 10, where my-num is symbol)
+2. function/procedure arguments (func(p1 p2) list(p1 p2) end, where p1 and p2 are symbols)
 
-Symbol path is several symbols separated with dot. Example:
+Symbol in some imported namespace can be referenced via import path.
+Import path has one or more module names separated with dot and actual symbol name as last. 
+Example:
 
     import somemodule
     a = somemodule.some-name
@@ -57,7 +62,7 @@ Symbol path is several symbols separated with dot. Example:
 
 # Expression
 Expression can be:
-* Symbol (or Symbol Path)
+* Symbol
 * Value
 * Operator call
 
@@ -65,7 +70,7 @@ Expression can be evaluated and result is value.
 Evaluation is done like this:
 Expression | Evaluation method
 ---------- | -----------------
-Symbol, Symbol Path | Reading value for symbol from related scope
+Symbol | Reading value for symbol from related scope
 Value | No need for evaluation, value itself is result
 Operator call | Operator call is executed and resulting value is result
 
