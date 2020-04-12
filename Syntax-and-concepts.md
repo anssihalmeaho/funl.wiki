@@ -167,6 +167,21 @@ type | Returns type of value
 vals | All values of map as list
 while | Similar to call -operator used for tail call optimization
 
+# List expansion
+List can be expanded to separate items by using expander ":" character. 
+It can be used in:
+1. Let definition
+2. operator operand
+
+Examples:
+
+    l = list(1 2 3)
+    plus(l:) # is same as plus(1 2 3)
+    plus(list(10 20): l:) # is same as plus(10 20 1 2 3)
+
+    x y z = list(1 2 3): # x -> 1, y -> 2, z -> 3 
+    x _ _ = list(1 2 3): # x -> 1, 2 and 3 ignored
+
 # Comments
 There are two ways for commenting in code:
 * line comments
