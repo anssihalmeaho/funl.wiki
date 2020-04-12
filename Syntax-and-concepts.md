@@ -57,11 +57,12 @@ Symbol path is several symbols separated with dot. Example:
 
 # Expression
 Expression can be:
-* Symbol, Symbol Path
+* Symbol (or Symbol Path)
 * Value
 * Operator call
 
-Expression can be evaluated and result is:
+Expression can be evaluated and result is value.
+Evaluation is done like this:
 Expression | Evaluation method
 ---------- | -----------------
 Symbol, Symbol Path | Reading value for symbol from related scope
@@ -70,8 +71,8 @@ Operator call | Operator call is executed and resulting value is result
 
 # Values
 There are following types of values:
-Value | Description
------ | -----------
+Type | Description
+---- | -----------
 int | integer values, for example 10
 float | floating point value, for example 10.0 or 0.5
 boolean | boolean value, possible value: true, false
@@ -90,6 +91,13 @@ may or may not be evaluated by operator.
 
     <operator>(<expression> <expression> ...)
     <operator>()
+
+Examples of operator calls:
+
+    plus(1 2 3)
+    plus(1 plus(2 3))
+    call(func() 'whatever' end)
+    chan()
 
 There are following operators: 
 
