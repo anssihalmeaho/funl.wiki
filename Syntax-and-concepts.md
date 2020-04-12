@@ -11,8 +11,10 @@ Global level namespace is defined like:
 Example:
 
     ns mymodule
-      import othermodule
-      myvalue = othermodule.othervalue
+    
+    import othermodule
+    myvalue = othermodule.othervalue
+    
     endns
 
 # Import definitions
@@ -41,7 +43,12 @@ No other let definition with same symbol can exist in same scope.
 
 # Symbol / Symbol Path
 Symbol consists of alphanumeric characters and in addition "_" and "-" characters.
-Symbol path is several symbols separated with dot.
+
+Symbol path is several symbols separated with dot. Example:
+
+    import somemodule
+    a = somemodule.some-name
+    b = somemodule.someothermodule.some-symbol
 
 # Expression
 Expression can be:
