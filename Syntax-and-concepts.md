@@ -39,6 +39,12 @@ Symbols of imported namespace are accessed by using dot-notation:
 
     <module-name>.<symbol>
 
+FunL includes some standard libraries which can be imported (those are built-in to
+FunL interpreter), for example:
+
+    import stdfu
+    import stdtime
+
 # Let definition
 Let definition evaluates expression and assigns result value to symbol in current scope.
 
