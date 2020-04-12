@@ -30,7 +30,10 @@ Imports can be defined like:
     import <symbol>
     import <string> as <symbol>
 
-...2nd one, TBD...
+With **as** keyword import specifier string can be given. For now there's
+possibility to define file extension to be something else than ".fnl":
+
+    import 'file:mymod.txt' as mymod
 
 Symbols of imported namespace are accessed by using dot-notation:
 
