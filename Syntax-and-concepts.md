@@ -178,7 +178,8 @@ type | Returns type of value
 vals | All values of map as list
 while | Similar to call -operator used for tail call optimization
 
-# List expansion
+# Syntax specialities
+## List expansion
 List can be expanded to separate items by using expander ":" character. 
 It can be used in:
 1. Let definition
@@ -192,6 +193,29 @@ Examples:
 
     x y z = list(1 2 3): # x -> 1, y -> 2, z -> 3 
     x _ _ = list(1 2 3): # x -> 1, 2 and 3 ignored
+
+## Separators: whitespace vs. comma
+Separation of items is needed in:
+* argument listing in function/procedure
+* calling operator and separating arguments from each other
+
+FunL accepts comma "," as separator as well as any whitespace character.
+Examples:
+
+    myfunc1 = func(a b)
+      plus(a b)
+    end
+    
+    myfunc2 = func(a, b)
+      plus(a, b)
+    end
+
+    l = list(1, 2, 3)
+    l = list(1 2 3)
+
+    call(myfunc1 'hello' ' world')
+    call(myfunc2, 'hello', ' world', )
+    call(myfunc2, 'hello', ' world')
 
 # Comments
 There are two ways for commenting in code:
