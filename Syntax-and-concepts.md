@@ -217,6 +217,18 @@ Examples:
     call(myfunc2, 'hello', ' world', )
     call(myfunc2, 'hello', ' world')
 
+## Blank symbol
+Sometimes returned value for example from operator call doesn't matter
+and value can be received to **blank symbol** which is underscore character ("_").
+Also if some argument in function/procedure is not needed then it can be received
+to blank symbol.
+Examples:
+
+    x y _ = list(1 2 3):
+    _ _ v = argslist():
+    _ = print('v has value ' v)
+    myfunc = func(a _ c) plus(a c) end
+
 # Comments
 There are two ways for commenting in code:
 * line comments
