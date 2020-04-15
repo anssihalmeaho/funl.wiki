@@ -12,7 +12,9 @@ Operator: add
 
 Note. if there's just one argument (list) then equal list is returned.
 
-Usage: add(<list-expr> <expr> <expr> ...)
+Usage: 
+
+    add(<list-expr> <expr> <expr> ...)
 
 ## and
 
@@ -24,7 +26,9 @@ Operator: and
     - true: if all arguments are true
     - false: otherwise
 
-Usage: and(<boolean-expr> <boolean-expr> <boolean-expr> ...)  
+Usage: 
+
+    and(<boolean-expr> <boolean-expr> <boolean-expr> ...)  
 
 Note. and -operator stops evaluating any more input arguments
       after any input expression evaluates to false.
@@ -41,7 +45,9 @@ Operator: append
 
 Note. if there's just one argument (list) then equal list is returned.
 
-Usage: append(<list-expr> <expr> <expr> ...)
+Usage: 
+
+    append(<list-expr> <expr> <expr> ...)
 
 ## argslist
 
@@ -53,12 +59,15 @@ Operator: argslist
   all argument values in same order as given in function/procedure call.
 
 Example:
-  call(func() argslist() end 1 2 3) -> list(1, 2, 3)
-  call(func(p1 p2 p3) argslist() end 1 2 3) -> list(1, 2, 3)
-  call(func(p1 _ p3) argslist() end 1 2 3) -> list(1, 2, 3)
-  call(func(_ _ _) argslist() end 1 2 3) -> list(1, 2, 3)
 
-Usage: argslist()
+    call(func() argslist() end 1 2 3) -> list(1, 2, 3)
+    call(func(p1 p2 p3) argslist() end 1 2 3) -> list(1, 2, 3)
+    call(func(p1 _ p3) argslist() end 1 2 3) -> list(1, 2, 3)
+    call(func(_ _ _) argslist() end 1 2 3) -> list(1, 2, 3)
+
+Usage:
+ 
+    argslist()
 
 ## call
 
@@ -70,7 +79,9 @@ Operator: call
   Function/procedure can be also external procedure or function.
   Return value is return value of function/procedure. 
 
-Usage: call(<func/proc> <arg-1> <arg-2> ...)  
+Usage: 
+
+    call(<func/proc> <arg-1> <arg-2> ...)  
 
 ## case
 
@@ -88,14 +99,16 @@ Operator: case
   Last argument (default value) is optional, if it's not given and there is
   no match then Runtime error is generated.
 
-Usage: case( <expr>
+Usage: 
+
+    case( <expr>
          <compare-expr-1> <value-1>
          <compare-expr-2> <value-2>
          ...
          <default-value>
        )
 
-       case( <expr>
+     case( <expr>
          <compare-expr-1> <value-1>
          <compare-expr-2> <value-2>
          ...
@@ -109,7 +122,9 @@ Operator: chan
   Requires no arguments.
   Return value is channel value.
 
-Usage: chan()
+Usage: 
+
+    chan()
 
 ## cond
 
@@ -122,16 +137,16 @@ Operator: cond
   corresponding expression to be evaluated and returned
   from cond -operator.
 
-  cond(
-    <1st condition (boolean expression)>
-    <1st expression: evaluated if 1st condition is true>
-    <2nd condition (boolean expression)>
-    <2nd expression: evaluated if 2nd condition is true>
-    <3rd condition (boolean expression)>
-    <3rd expression: evaluated if 3rd condition is true>
-    ...
-    <default expression: evaluated if no other condition is true>
-  )
+    cond(
+      <1st condition (boolean expression)>
+      <1st expression: evaluated if 1st condition is true>
+      <2nd condition (boolean expression)>
+      <2nd expression: evaluated if 2nd condition is true>
+      <3rd condition (boolean expression)>
+      <3rd expression: evaluated if 3rd condition is true>
+      ...
+      <default expression: evaluated if no other condition is true>
+    )
 
   Requires at least 3 arguments. Assumes that there's always
   (2 * n) + 1 arguments as there needs to be 1...n condition-expression
@@ -139,11 +154,14 @@ Operator: cond
   Return value is value corresponding to matching condition or default.
 
 Example:
-  cond(eq(1 1) 10 eq(3 4) 20 'default') -> 10
-  cond(eq(1 2) 10 eq(3 3) 20 'default') -> 20
-  cond(eq(1 2) 10 eq(3 4) 20 'default') -> 'default'
 
-Usage: cond(
+    cond(eq(1 1) 10 eq(3 4) 20 'default') -> 10
+    cond(eq(1 2) 10 eq(3 3) 20 'default') -> 20
+    cond(eq(1 2) 10 eq(3 4) 20 'default') -> 'default'
+
+Usage: 
+
+    cond(
          <condition (bool)> <expr>
          <condition (bool)> <expr>
          <condition (bool)> <expr>
@@ -166,19 +184,22 @@ Operator: conv
   Return value is converted value.
 
 Examples:
-  conv(100 'string') -> '100'
-  conv(list(1 2 3) 'string') -> 'list(1, 2, 3)'
-  conv('abcd' 'list') -> list('a', 'b', 'c', 'd')
-  conv(100 'float') -> 100 (float)
-  conv(10.5 'int') -> 10
-  conv('100' 'int') -> 100
-  conv('abc' 'int') -> 'Not able to convert to int'
+
+    conv(100 'string') -> '100'
+    conv(list(1 2 3) 'string') -> 'list(1, 2, 3)'
+    conv('abcd' 'list') -> list('a', 'b', 'c', 'd')
+    conv(100 'float') -> 100 (float)
+    conv(10.5 'int') -> 10
+    conv('100' 'int') -> 100
+    conv('abc' 'int') -> 'Not able to convert to int'
 
 Note. If conversion cannot be done Runtime error is generated, exception
       is failing conversion from string to int:
       string 'Not able to convert to int' is returned
 
-Usage: conv(<expr> <expr>)
+Usage: 
+
+    conv(<expr> <expr>)
 
 ## del
 
@@ -193,10 +214,13 @@ Operator: del
   2nd argument defines key for which key-value pair is to be removed.
 
 Example:
-  del(map(1 2 3 4) 3) -> map(1 : 2)
-  del(map(1 2 3 4) 9) -> Runtime error:  del: key not found
 
-Usage: del(<map> <key>)
+    del(map(1 2 3 4) 3) -> map(1 : 2)
+    del(map(1 2 3 4) 9) -> Runtime error:  del: key not found
+
+Usage: 
+
+    del(<map> <key>)
 
 ## dell
 
@@ -215,11 +239,14 @@ Operator: dell
   2nd argument defines key for which key-value pair is to be removed.
 
 Example:
-  dell(map(1 2 3 4) 3) -> list(true, map(1 : 2))
-  dell(map(1 2 3 4) 9) -> list(false, map(1 : 2, 3 : 4))
-  found newmap = dell(map(1 2 3 4) 3):
 
-Usage: dell(<map> <key>)
+    dell(map(1 2 3 4) 3) -> list(true, map(1 : 2))
+    dell(map(1 2 3 4) 9) -> list(false, map(1 : 2, 3 : 4))
+    found newmap = dell(map(1 2 3 4) 3):
+
+Usage: 
+
+    dell(<map> <key>)
 
 ## div
 
@@ -242,7 +269,9 @@ Operator: div
 Note. If divisor is zero (int or float) runtime error
       is generated.
 
-Usage: div(<expr-1> <expr-2>)
+Usage: 
+
+    div(<expr-1> <expr-2>)
 
 ## empty
 
@@ -253,7 +282,9 @@ Operator: empty
   to be either list or map.
   Return value is boolean value.
 
-Usage: empty(<expr>)
+Usage: 
+
+    empty(<expr>)
 
 ## eq
 
@@ -264,7 +295,9 @@ Operator: eq
     - true: if values are equal
     - false: if values differ
 
-Usage: eq(<expr-1> <expr-2>)
+Usage: 
+
+    eq(<expr-1> <expr-2>)
 
 Note. not all types are comparable (function/procedure values)
 
@@ -279,14 +312,17 @@ Operator: error
   There is no return value as execution is not continued.
 
 Example:
-  error() -> Runtime error:
-  error('...some error...') -> Runtime error:  ...some error...
-  error('...some error...' list(1 2 3)) -> Runtime error:  ...some error...list(1, 2, 3)
-  error('...some error...' list(1 2 3):) -> Runtime error:  ...some error...123
 
-Usage: error()
-       error(<expr>)
-       error(<expr> <expr> <expr> ...)
+    error() -> Runtime error:
+    error('...some error...') -> Runtime error:  ...some error...
+    error('...some error...' list(1 2 3)) -> Runtime error:  ...some error...list(1, 2, 3)
+    error('...some error...' list(1 2 3):) -> Runtime error:  ...some error...123
+
+Usage: 
+
+    error()
+    error(<expr>)
+    error(<expr> <expr> <expr> ...)
 
 ## eval
 
@@ -298,10 +334,13 @@ Operator: eval
   Return value result of evaluated expression represented as argument.
 
 Example:
-  eval('plus(1 2 3)') -> 6
-  eval(sprintf('plus(%d %d %d)' list(1 2 3):)) -> 6
 
-Usage: eval(<string-expression>)
+    eval('plus(1 2 3)') -> 6
+    eval(sprintf('plus(%d %d %d)' list(1 2 3):)) -> 6
+
+Usage: 
+
+    eval(<string-expression>)
 
 ## extend
 
@@ -313,13 +352,16 @@ Operator: extend
   Arguments are assumed to be list types.
 
 Examples:
-  extend(list(1 2) list(3 4) list(5 6)) -> list(1, 2, 3, 4, 5, 6)
-  extend(list(1 2) list() list(5 6)) -> list(1, 2, 5, 6)
-  extend(list(1 2)) -> list(1, 2)
-  extend(list()) -> list()
-  extend() -> list()
 
-Usage: extend(<list-expr> <list-expr> ...)
+    extend(list(1 2) list(3 4) list(5 6)) -> list(1, 2, 3, 4, 5, 6)
+    extend(list(1 2) list() list(5 6)) -> list(1, 2, 5, 6)
+    extend(list(1 2)) -> list(1, 2)
+    extend(list()) -> list()
+    extend() -> list()
+
+Usage: 
+
+    extend(<list-expr> <list-expr> ...)
 
 ## find
 
