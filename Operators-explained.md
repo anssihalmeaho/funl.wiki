@@ -680,6 +680,7 @@ Usage:
   * float
   * list
   * boolean
+
   If same key is given twice then runtime error is generated.
 
   There must be even number of arguments otherwise runtime error is
@@ -833,6 +834,7 @@ Usage:
   * float
   * list
   * boolean
+
   If key is already in map then runtime error is generated.
 
   There must be 3 arguments.
