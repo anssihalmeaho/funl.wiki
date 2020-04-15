@@ -20,8 +20,8 @@ Usage:
   All arguments are assumed to be boolean expressions.
   Number of arguments need to be at least 1.
   Return value is boolean type:
-    - true: if all arguments are true
-    - false: otherwise
+  * true: if all arguments are true
+  * false: otherwise
 
 Usage: 
 
@@ -164,10 +164,10 @@ Usage:
   Number of arguments is assumed to be 2.
   First argument can be of any type, 2nd argument is assumed to string
   having one of follwong values:
-    - 'string' : converts 1st argument to string
-    - 'list' : converts string to list containing all string characters as items
-    - 'float' : converts int value to float value
-    - 'int' : converts float value to int or string value to int
+  * 'string' : converts 1st argument to string
+  * 'list' : converts string to list containing all string characters as items
+  * 'float' : converts int value to float value
+  * 'int' : converts float value to int or string value to int
   Return value is converted value.
 
 Examples:
@@ -212,10 +212,10 @@ Usage:
   given as 1st argument) from which key-value pair defined
   by key given as 2nd argument
   Returns list (of two items):
-    - first item (boolean): true if key was found, false otherwise
-    - second item (map):
-        1. if 1st item is true, then map without given key-value pair
-        2. if 1st item is false, original map (1st argument)
+  * first item (boolean): true if key was found, false otherwise
+  * second item (map):
+      - if 1st item is true, then map without given key-value pair
+      - if 1st item is false, original map (1st argument)
   (no runtime error is generated when key is not found)
 
   There must be 2 arguments: 1st argument is source map and
@@ -236,8 +236,8 @@ Usage:
   that 1st argument is dividend and 2nd argument is divisor.
   Both arguments need to be of same type.
   Input arguments can be of type:
-    - int
-    - float
+  * int
+  * float
   If both arguments are of type int then result is of type int,
   otherwise result is of type float.
   In case of division of two int's result is quotient of division
@@ -269,8 +269,8 @@ Usage:
   Evaluates two arguments and compares resulting values.
   Number of arguments need to be 2.
   Return value is boolean type:
-    - true: if values are equal
-    - false: if values differ
+  * true: if values are equal
+  * false: if values differ
 
 Usage: 
 
@@ -398,9 +398,9 @@ Usage:
 
   There must be 2 arguments.
   Return value is list of 2 items:
-    - First item true if key found, false otherwise
-    - Second item value corresponding to key if key was found,
-      otherwise false value
+  * First item true if key found, false otherwise
+  * Second item value corresponding to key if key was found,
+    otherwise false value
 
 Example:
 
@@ -444,8 +444,8 @@ Usage:
   Assumes no arguments or one argument.
   Argument type is assumed to be string (defining topic).
   Return type can be:
-    - string
-    - list (of strings)
+  * string
+  * list (of strings)
 
 Usage: 
 
@@ -456,8 +456,8 @@ Usage:
   Evaluates 1st argument and based on value evaluates eiher 2nd
   or 3rd argument. It's assumed that 1st argument evalutes to
   boolean value:
-    - true: 2nd argument is evaluated and returned as value
-    - false: 3rd argument is evaluated and returned as value
+  * true: 2nd argument is evaluated and returned as value
+  * false: 3rd argument is evaluated and returned as value
 
   Number of arguments need to be 3.
   Return value is evaluated value of either 2nd or 3rd argument
@@ -471,8 +471,8 @@ Usage:
   Imports module by using operator imp.
   First argument is symbol which is name of module.
   Module is returned as map in which:
-    - keys are names of functions/procedures/other values (as string)
-    - corresponding values are function/procedure/other values
+  * keys are names of functions/procedures/other values (as string)
+  * corresponding values are function/procedure/other values
 
     import stdfiles
 
@@ -505,14 +505,14 @@ Usage:
 ## in
   Returns true if 2nd argument is included in list, map or string given
   as 1st argument. Inclusion means:
-    - for list: value equals to some value in list
-    - for map: value equals to some key value of map
-    - for string: (string) value is substring of string
+  * for list: value equals to some value in list
+  * for map: value equals to some key value of map
+  * for string: (string) value is substring of string
 
   Number of arguments need to be 2.
   Return value is boolean value:
-    - true: if 2nd argument is included in value of 1st argument
-    - false: if 2nd argument is not included in value of 1st argument
+  * true: if 2nd argument is included in value of 1st argument
+  * false: if 2nd argument is not included in value of 1st argument
 
 Note. In case 1st argument is type of string then it's assumed
       that 2nd argument is also type of string
@@ -526,13 +526,13 @@ Usage:
   Returns value in list/string (given as 1st argument) located
   in location defined by index value given as 2nd argument (int).
   This means that if 1st argument is:
-    - list: returns item in list in location defined by index
-    - string: returns character (string) located in location defined by index
+  * list: returns item in list in location defined by index
+  * string: returns character (string) located in location defined by index
 
   Number of arguments need to be 2.
   Return value is:
-    - in case of list: value of item in given location -> any type
-    - in case of string: string (one character)
+  * in case of list: value of item in given location -> any type
+  * in case of string: string (one character)
 
 Note. If index defined by 2nd argument points outside the limits
       of list/string then runtime error is generated
@@ -561,8 +561,8 @@ Usage:
   Returns all key-value pairs of map (given as argument) as lists.
   There's not any particular order guaranteed in list.
   Each key-value pair is represented as its own list (of 12 items):
-    - 1st item is key
-    - 2nd item is value
+  * 1st item is key
+  * 2nd item is value
 
   There must be one argument which is map.
   Return value is list containing lists representing
@@ -606,9 +606,9 @@ Usage:
 
   Number of arguments need to be 1. Argument is assumed
   to be list, map or string. Length is evaluated as follows:
-    - list: number of items in list
-    - map: number of key-value pairs in map
-    - string: number of characters in string
+  * list: number of items in list
+  * map: number of key-value pairs in map
+  * string: number of characters in string
   Return value is type of int (length of argument value).
 
 Usage: 
@@ -672,11 +672,11 @@ Usage:
   (n+1:th: 1, 3, 5, ...). If no arguments are given then empty map
   is created. Map item values can be of any type but map keys
   can be only:
-    - int
-    - string
-    - float
-    - list
-    - boolean
+  * int
+  * string
+  * float
+  * list
+  * boolean
   If same key is given twice then runtime error is generated.
 
   There must be even number of arguments otherwise runtime error is
@@ -698,8 +698,8 @@ Usage:
   arguments so that 2nd argument is subtracted from 1st one.
   Both arguments need to be of same type.
   Input arguments can be of type:
-    - int
-    - float
+  * int
+  * float
 
   Number of arguments need to be 2.
   Return value is result of subtraction of type int/float
@@ -728,8 +728,8 @@ Usage:
 ## mul
   Performs arithmetic multiplication operation.
   Input arguments can be of type:
-    - int
-    - float
+  * int
+  * float
 
   Number of arguments need to be at least 2.
   Return value is multiplication result of input arguments.
@@ -761,8 +761,8 @@ Usage:
   Argument is assumed to be boolean expression.
   Number of arguments need to be 1.
   Return value is boolean type:
-    - true: if argument is false
-    - false: if argument is true
+  * true: if argument is false
+  * false: if argument is true
 
 Usage: 
 
@@ -773,8 +773,8 @@ Usage:
   All arguments are assumed to be boolean expressions.
   Number of arguments need to be at least 1.
   Return value is boolean type:
-    - true: if any of arguments is true
-    - false: otherwise
+  * true: if any of arguments is true
+  * false: otherwise
 
 Usage: 
 
@@ -788,9 +788,9 @@ Note. or -operator stops evaluating any more input arguments
   depending on input argument types.
   All arguments need to be of same type.
   Input arguments can be of type:
-    - int: evaluates to arithmetic sum
-    - float: evaluates to arithmetic sum
-    - string: concatenation of argument strings
+  * int: evaluates to arithmetic sum
+  * float: evaluates to arithmetic sum
+  * string: concatenation of argument strings
 
   Number of arguments need to be at least 2.
   Return value is of type int/float/string depending on type
@@ -825,11 +825,11 @@ Usage:
   Puts key-value pair to map. First argument is map, 2nd argument
   is key and 3rd argument is value.
   Map item value can be of any type but map key can be only:
-    - int
-    - string
-    - float
-    - list
-    - boolean
+  * int
+  * string
+  * float
+  * list
+  * boolean
   If key is already in map then runtime error is generated.
 
   There must be 3 arguments.
@@ -906,12 +906,12 @@ Usage:
   handler is returned as value from select.
 
   Can have two kind of arguments:
-    1) channel and handler (proc) pairs:
-       as channel N:th argument and corresponding handler N+1:th argument
-    2) two lists:
-       as 1st list containing all channels and 2nd list containing
-       all handlers so that channel and related handler are in same index
-       in lists
+  1. channel and handler (proc) pairs:
+     as channel N:th argument and corresponding handler N+1:th argument
+  2. two lists:
+     as 1st list containing all channels and 2nd list containing
+     all handlers so that channel and related handler are in same index
+     in lists
   Number of arguments must not be zero and must be even number.
   Return value is value returned from handler.
 
@@ -1088,16 +1088,16 @@ Usage:
   Number of arguments need to be 1.
   Return value is type of string, returning following values
   depending on argument value type:
-    - int: 'int'
-    - float: 'float'
-    - bool: 'bool'
-    - string: 'string'
-    - function: 'function' (also for procedure)
-    - list: 'list'
-    - channel: 'channel'
-    - map: 'map'
-    - opaque value: 'opaque:' + opaque type specific name (string)
-    - external procedure/function: 'ext-proc'
+  * int: 'int'
+  * float: 'float'
+  * bool: 'bool'
+  * string: 'string'
+  * function: 'function' (also for procedure)
+  * list: 'list'
+  * channel: 'channel'
+  * map: 'map'
+  * opaque value: 'opaque:' + opaque type specific name (string)
+  * external procedure/function: 'ext-proc'
 
 Note. Runtime error is generated in case type -operator is called
       for opaque value in function call.
@@ -1132,9 +1132,9 @@ Usage:
   Last argument is returned when condition becomes false.
 
   Use cases:
-    - recursive call with tail call optimization (not consuming call stack)
-    - in procedure to implement some I/O event loop kind of handling (or
-      channel reading)
+  * recursive call with tail call optimization (not consuming call stack)
+  * in procedure to implement some I/O event loop kind of handling (or
+    channel reading)
 
   Requires at least 2 arguments.
 
