@@ -549,10 +549,13 @@ Usage:
   Return value is list (conatins all keys of map).
 
 Example:
-  keys(map(1 2 3 4)) -> list(1, 3)
-  keys(map()) -> list()
 
-Usage: keys(<map>)
+    keys(map(1 2 3 4)) -> list(1, 3)
+    keys(map()) -> list()
+
+Usage: 
+
+    keys(<map>)
 
 ## keyvals
   Returns all key-value pairs of map (given as argument) as lists.
@@ -566,10 +569,13 @@ Usage: keys(<map>)
   key-value pairs.
 
 Example:
-  keyvals(map(1 2 3 4)) -> list(list(1, 2), list(3, 4))
-  keyvals(map()) -> list()
 
-Usage: keyvals(<map>)
+    keyvals(map(1 2 3 4)) -> list(list(1, 2), list(3, 4))
+    keyvals(map()) -> list()
+
+Usage: 
+
+    keyvals(<map>)
 
 ## last
   Returns last item from list which is given as argument.
@@ -580,7 +586,9 @@ Usage: keyvals(<map>)
 
 Note. if list is empty runtime error is generated.
 
-Usage: last(<list-expr>)
+Usage: 
+
+    last(<list-expr>)
 
 ## le
   Returns true if 1st argument is less than or equal to 2nd argument (in arithmetic sense),
@@ -589,7 +597,9 @@ Usage: last(<list-expr>)
   Number of arguments is assumed to be 2.
   Arguments are assumed to be int or float type.
 
-Usage: le(<expr> <expr>)
+Usage: 
+
+    le(<expr> <expr>)
 
 ## len
   Returns length of list/map/string.
@@ -601,7 +611,9 @@ Usage: le(<expr> <expr>)
     - string: number of characters in string
   Return value is type of int (length of argument value).
 
-Usage: len(<expr>)
+Usage: 
+
+    len(<expr>)
 
 ## let
   Let-definition by using operator let.
@@ -609,9 +621,11 @@ Usage: len(<expr>)
   from evaluating expression given as 2nd argument.
   Symbol value is assgined to in current scope.
 
-  x = 100
+    x = 100
+
   is identical to:
-  _ = let(x 100)
+
+    _ = let(x 100)
 
   Can be used in REPL (option -repl) to set some let-definitions.
 
@@ -621,10 +635,13 @@ Usage: len(<expr>)
   (same value which is assigned to symbol).
 
 Example:
-  keyvals(map(1 2 3 4)) -> list(list(1, 2), list(3, 4))
-  keyvals(map()) -> list()
 
-Usage: let(<symbol> <expr>)
+    keyvals(map(1 2 3 4)) -> list(list(1, 2), list(3, 4))
+    keyvals(map()) -> list()
+
+Usage: 
+
+    let(<symbol> <expr>)
 
 ## list
   Creates list value. Arguments can be of any type.
@@ -634,7 +651,9 @@ Usage: let(<symbol> <expr>)
   Number of arguments is not restricted (if none, empty list is created).
   Return value is list value.
 
-Usage: list(<expr-1> <expr-2> <expr-2> ...)
+Usage: 
+
+    list(<expr-1> <expr-2> <expr-2> ...)
 
 ## lt
   Returns true if 1st argument is less than 2nd argument (in arithmetic sense),
@@ -643,7 +662,9 @@ Usage: list(<expr-1> <expr-2> <expr-2> ...)
   Number of arguments is assumed to be 2.
   Arguments are assumed to be int or float type.
 
-Usage: lt(<expr> <expr>)
+Usage: 
+
+    lt(<expr> <expr>)
 
 ## map
   Creates (persistent) map. Arguments are interpreted so that n:th
@@ -663,11 +684,14 @@ Usage: lt(<expr> <expr>)
   Return value is map value that was created.
 
 Example:
-  map() -> map()
-  map(1 2 3 4) -> map(1 : 2, 3 : 4)
-  map(1 2 3) -> Runtime error:  map: uneven amount of arguments (3)
 
-Usage: map(<key> <value> <key> <value> ...)
+    map() -> map()
+    map(1 2 3 4) -> map(1 : 2, 3 : 4)
+    map(1 2 3) -> Runtime error:  map: uneven amount of arguments (3)
+
+Usage: 
+
+    map(<key> <value> <key> <value> ...)
 
 ## minus
   Performs arithmetic subtraction operation for two input
@@ -681,7 +705,9 @@ Usage: map(<key> <value> <key> <value> ...)
   Return value is result of subtraction of type int/float
   depending on type of input arguments.
 
-Usage: minus(<expr-1> <expr-2>)
+Usage: 
+
+    minus(<expr-1> <expr-2>)
 
 ## mod
   Performs modulo operation for two input arguments, result is
@@ -695,7 +721,9 @@ Usage: minus(<expr-1> <expr-2>)
 Note. If divisor is zero (int or float) runtime error
       is generated.
 
-Usage: mod(<expr-1> <expr-2>)
+Usage: 
+
+    mod(<expr-1> <expr-2>)
 
 ## mul
   Performs arithmetic multiplication operation.
@@ -707,7 +735,9 @@ Usage: mod(<expr-1> <expr-2>)
   Return value is multiplication result of input arguments.
   If any of arguments is of type float then result value type is float.
 
-Usage: mul(<expr-1> <expr-2> <expr-3> ...)
+Usage: 
+
+    mul(<expr-1> <expr-2> <expr-3> ...)
 
 ## name
   Return string representation of symbol given as argument.
@@ -717,11 +747,14 @@ Usage: mul(<expr-1> <expr-2> <expr-3> ...)
   Return value is string.
 
 Example:
-  name(some-symbol) -> 'some-symbol'
+
+    name(some-symbol) -> 'some-symbol'
 
 Note. argument is not evaluated
 
-Usage: name(<symbol>)
+Usage: 
+
+    name(<symbol>)
 
 ## not
   Performs logical not -operation for argument.
@@ -731,7 +764,9 @@ Usage: name(<symbol>)
     - true: if argument is false
     - false: if argument is true
 
-Usage: not(<boolean-expr>)
+Usage: 
+
+    not(<boolean-expr>)
 
 ## or
   Performs logical or -operation for arguments.
@@ -741,7 +776,9 @@ Usage: not(<boolean-expr>)
     - true: if any of arguments is true
     - false: otherwise
 
-Usage: or(<boolean-expr> <boolean-expr> <boolean-expr> ...)  
+Usage: 
+
+    or(<boolean-expr> <boolean-expr> <boolean-expr> ...)  
 
 Note. or -operator stops evaluating any more input arguments
       after any input expression evaluates to true.
@@ -759,7 +796,9 @@ Note. or -operator stops evaluating any more input arguments
   Return value is of type int/float/string depending on type
   of input arguments.
 
-Usage: plus(<expr-1> <expr-2> <expr-3> ...)
+Usage: 
+
+    plus(<expr-1> <expr-2> <expr-3> ...)
 
 ## print
   Concatenates string representations of arguments and prints that
@@ -778,7 +817,9 @@ Note. As print is meant to be used for debugging purposes (stdio having better
       If printing is not allowed in functions and that is done then
       runtime error is generated.
 
-Usage: print(<expr> <expr> <expr> ...)
+Usage: 
+
+    print(<expr> <expr> <expr> ...)
 
 ## put
   Puts key-value pair to map. First argument is map, 2nd argument
@@ -794,7 +835,9 @@ Usage: print(<expr> <expr> <expr> ...)
   There must be 3 arguments.
   Return value is map value with added key-value pair.
 
-Usage: put(<map> <key> <value>)
+Usage: 
+
+    put(<map> <key> <value>)
 
 ## recv
   Receives value from channel (given as argument). Blocks until
@@ -805,7 +848,9 @@ Usage: put(<map> <key> <value>)
 
 Note. recv is not allowed to be called from function (only from procedure).
 
-Usage: recv(<channel-expr>)
+Usage: 
+
+    recv(<channel-expr>)
 
 ## rest
   Returns rest of the list given as argument, excluding 1st item
@@ -817,7 +862,9 @@ Usage: recv(<channel-expr>)
 
 Note. if list is empty runtime error is generated.
 
-Usage: rest(<list-expr>)
+Usage: 
+
+    rest(<list-expr>)
 
 ## reverse
   Returns list given as argument in reverse order.
@@ -825,11 +872,14 @@ Usage: rest(<list-expr>)
   Number of arguments need to be 1. Argument is assumed to be list.
 
 Examples:
-  reverse(list(1 2 3 4)) -> list(4, 3, 2, 1)
-  reverse(list(1)) -> list(1)
-  reverse(list()) -> list()
 
-Usage: reverse(<list-expr>)
+    reverse(list(1 2 3 4)) -> list(4, 3, 2, 1)
+    reverse(list(1)) -> list(1)
+    reverse(list()) -> list()
+
+Usage: 
+
+    reverse(<list-expr>)
 
 ## rrest
   Returns list which is equal to list given as argument but last item
@@ -838,13 +888,16 @@ Usage: reverse(<list-expr>)
   Number of arguments need to be 1. Argument is assumed to be list.
 
 Examples:
-  rrest(list(1 2 3 4)) -> list(1, 2, 3)
-  rrest(list(1)) -> list()
-  rrest(list()) -> Runtime error:  Attempt to access empty list in rrest operator
+
+    rrest(list(1 2 3 4)) -> list(1, 2, 3)
+    rrest(list(1)) -> list()
+    rrest(list()) -> Runtime error:  Attempt to access empty list in rrest operator
 
 Note. If list given as argument is empty runtime error is generated
 
-Usage: rrest(<list-expr>)
+Usage: 
+
+    rrest(<list-expr>)
 
 ## select
   Receives input value from any of several channels and calls channel specific
@@ -865,13 +918,15 @@ Usage: rrest(<list-expr>)
 Note. select is not allowed to be called from function (only procedure allowed),
       otherwise runtime error is generated.
 
-Usage: select(
+Usage: 
+
+    select(
          <channel-expr> <handler-expr>
          <channel-expr> <handler-expr>
          <channel-expr> <handler-expr>
          ...
        )
-       select(<list-of-channels-expr> <list-of-handlers-expr>)
+    select(<list-of-channels-expr> <list-of-handlers-expr>)
 
 ## send
   Evaluates and sends value (given as 2nd argument) to channel
@@ -883,7 +938,9 @@ Usage: select(
 
 Note. send is not allowed to be called from function (only from procedure).
 
-Usage: send(<channel-expr> <expr>)
+Usage: 
+
+    send(<channel-expr> <expr>)
 
 ## slice
   Returns "slice" (sub-list/sub-string) of list/string (1st argument)
@@ -898,21 +955,24 @@ Usage: send(<channel-expr> <expr>)
   of int.
 
 Examples:
-  slice('12345' 3) -> '45'
-  slice('12345' 2) -> '345'
-  slice('12345' 5) -> Runtime error:  slice: Index out of range (2nd: 5)
-  slice('12345678' 3 4) -> '45'
-  slice('12345' 3 3) -> '4'
-  slice('12345' 3 2) -> Runtime error:  slice: 3rd index (2) should not be less than 2nd one (3)
-  slice(list(1 2 3 4 5) 2 3) -> list(3, 4)
+
+    slice('12345' 3) -> '45'
+    slice('12345' 2) -> '345'
+    slice('12345' 5) -> Runtime error:  slice: Index out of range (2nd: 5)
+    slice('12345678' 3 4) -> '45'
+    slice('12345' 3 3) -> '4'
+    slice('12345' 3 2) -> Runtime error:  slice: 3rd index (2) should not be less than 2nd one (3)
+    slice(list(1 2 3 4 5) 2 3) -> list(3, 4)
 
 Note. It's assumed that 2nd argument is equal or less than 3rd argument
       (otherwise runtime error is generated)
 Note. If 2nd argument is out of range of list/string then runtime
       error is generated
 
-Usage: slice(<list/string-expr> <begin-index-expr>)
-       slice(<list/string-expr> <begin-index-expr> <end-index-expr>)
+Usage: 
+
+    slice(<list/string-expr> <begin-index-expr>)
+    slice(<list/string-expr> <begin-index-expr> <end-index-expr>)
 
 ## spawn
   Starts fiber (lightweight unit of execution thread) for each argument
@@ -924,7 +984,9 @@ Usage: slice(<list/string-expr> <begin-index-expr>)
 
 Note. spawn is not allowed to be called from function (only from procedure).
 
-Usage: spawn(<expr> <expr> <expr> ...)
+Usage: 
+
+    spawn(<expr> <expr> <expr> ...)
 
 ## split
   Returns list of substrings that result from splitting string given
@@ -936,18 +998,21 @@ Usage: spawn(<expr> <expr> <expr> ...)
   Arguments are assumed to be string types.
 
 Examples:
-  split('abcd,abcd,abcd' ',') -> list('abcd', 'abcd', 'abcd')
-  split('first and second and third' 'and') -> list('first ', ' second ', ' third')
-  split('first and second and third' ' and ') -> list('first', 'second', 'third')
-  split('some text') -> list('some', 'text')
-  split('sometext') -> list('sometext')
-  split('some text' '') -> list('s', 'o', 'm', 'e', ' ', 't', 'e', 'x', 't')
+
+    split('abcd,abcd,abcd' ',') -> list('abcd', 'abcd', 'abcd')
+    split('first and second and third' 'and') -> list('first ', ' second ', ' third')
+    split('first and second and third' ' and ') -> list('first', 'second', 'third')
+    split('some text') -> list('some', 'text')
+    split('sometext') -> list('sometext')
+    split('some text' '') -> list('s', 'o', 'm', 'e', ' ', 't', 'e', 'x', 't')
 
 Note. splitting with empty string ('') results list containing all characters of
       1st argument as strings
 
-Usage: split(<string-expr> <string-expr>)
-       split(<string-expr>)
+Usage: 
+
+    split(<string-expr> <string-expr>)
+    split(<string-expr>)
 
 ## sprintf
   Formats according to a format specifier and returns the resulting string.
@@ -960,10 +1025,13 @@ Usage: split(<string-expr> <string-expr>)
   Return value is string (formatted).
 
 Example:
-  sprintf('%d : %v : %s : %f : %v' 10 true 'some text' 0.5 list(1 2 3))
-    -> '10 : true : some text : 0.500000 : list(1, 2, 3)'
 
-Usage: sprintf(<format-string> <expr> <expr> ...)
+    sprintf('%d : %v : %s : %f : %v' 10 true 'some text' 0.5 list(1 2 3))
+      -> '10 : true : some text : 0.500000 : list(1, 2, 3)'
+
+Usage: 
+
+    sprintf(<format-string> <expr> <expr> ...)
 
 ## str
   Return string representation of argument.
@@ -971,7 +1039,9 @@ Usage: sprintf(<format-string> <expr> <expr> ...)
   Number of arguments is assumed to be 1.
   Argument can be of any type, return value is string.
 
-Usage: str(<expr>)
+Usage: 
+
+    str(<expr>)
 
 ## symval
   Symval returns value represented by symbol name given as string argument.
@@ -984,11 +1054,14 @@ Note. symval is not allowed to be called from function (only procedure allowed),
       otherwise runtime error is generated.
 
 Example:
-  call(proc() some-sym = 10 symval('some-sym') end) -> 10
-  call(proc() some-sym = 10 symval('rubbish') end) -> Runtime error:  symval: symbol not found (rubbish)
-  call(func() some-sym = 10 symval('some-sym') end) -> Runtime error:  symval not allowed in function
 
-Usage: symval(<string-expr>)
+    call(proc() some-sym = 10 symval('some-sym') end) -> 10
+    call(proc() some-sym = 10 symval('rubbish') end) -> Runtime error:  symval: symbol not found (rubbish)
+    call(func() some-sym = 10 symval('some-sym') end) -> Runtime error:  symval not allowed in function
+
+Usage: 
+
+    symval(<string-expr>)
 
 ## try
   Catches runtime error if such happens during evaluation of 1st argument. If no
@@ -1004,8 +1077,10 @@ Usage: symval(<string-expr>)
 Note. try is not allowed to be called from function (only procedure allowed),
       otherwise runtime error is generated.
 
-Usage: try(<expr>)
-       try(<expr> <expr>)
+Usage: 
+
+    try(<expr>)
+    try(<expr> <expr>)
 
 ## type
   Returns type of value evaluated from argument expression.
@@ -1028,7 +1103,9 @@ Note. Runtime error is generated in case type -operator is called
       for opaque value in function call.
       (could otherwise cause impure side-effects in theory)
 
-Usage: type(<expr>)
+Usage: 
+
+    type(<expr>)
 
 ## vals
   Returns all values of map (given as argument) as list.
@@ -1038,10 +1115,13 @@ Usage: type(<expr>)
   Return value is list (conatins all values of map).
 
 Example:
-  vals(map(1 2 3 4)) -> list(2, 4)
-  vals(map()) -> list()
 
-Usage: vals(<map>)
+    vals(map(1 2 3 4)) -> list(2, 4)
+    vals(map()) -> list()
+
+Usage: 
+
+    vals(<map>)
 
 ## while
   Similar to call -operator but can be used for "tail call optimization".
@@ -1061,5 +1141,7 @@ Usage: vals(<map>)
 Note. while -operator can only be used in function/procedure body, not
       in let -definitions, nor as function/procedure calls as arguments.
 
-Usage: while(<condition-expr> <arg-1> <arg-2> ... <result-expr>)
+Usage: 
+
+    while(<condition-expr> <arg-1> <arg-2> ... <result-expr>)
 
