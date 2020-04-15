@@ -180,7 +180,7 @@ while | Similar to call -operator used for tail call optimization
 
 Here is more description about how operators are used:
 
-* [operators explained](https://github.com/anssihalmeaho/funl/wiki/Operators-explained)
+[operators explained](https://github.com/anssihalmeaho/funl/wiki/Operators-explained)
 
 # Syntax specialities
 ## List expansion
