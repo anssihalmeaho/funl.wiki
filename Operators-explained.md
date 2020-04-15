@@ -1,8 +1,6 @@
 # Operators
 
 ## add
-
-Operator: add
   Adds value(s) in the front of the list.
 
   Number of arguments need to be at least 1. First argument is assumed
@@ -18,7 +16,6 @@ Usage:
 
 ## and
 
-Operator: and
   Performs logical and -operation for arguments.
   All arguments are assumed to be boolean expressions.
   Number of arguments need to be at least 1.
@@ -35,7 +32,6 @@ Note. and -operator stops evaluating any more input arguments
 
 ## append
 
-Operator: append
   Appends value(s) to the end of the list.
 
   Number of arguments need to be at least 1. First argument is assumed
@@ -51,7 +47,6 @@ Usage:
 
 ## argslist
 
-Operator: argslist
   Returns list of arguments given to current (innermost) function/procedure
   call context.
 
@@ -71,7 +66,6 @@ Usage:
 
 ## call
 
-Operator: call
   Calls function or procedure given as 1st argument.
   Arguments of function/procedure call are following arguments.
   Number of arguments needs to be at least 1 (func/proc to be called).
@@ -85,7 +79,6 @@ Usage:
 
 ## case
 
-Operator: case
   Evaluates 1st argument and compares it to first matching value and returns
   corresponding value in case of match.
   Last argument can be used for returning default value in case no
@@ -115,8 +108,6 @@ Usage:
        )
 
 ## chan
-
-Operator: chan
   Creates channel value.
 
   Requires no arguments.
@@ -127,8 +118,6 @@ Usage:
     chan()
 
 ## cond
-
-Operator: cond
   Multiway conditional expression (multiway if).
   Arguments are interpreted so that there's multiple
   conditional pairs and last argument defines value in
@@ -170,8 +159,6 @@ Usage:
        )
 
 ## conv
-
-Operator: conv
   Converts 1st argument to type defined by 2nd argument (string), if possible.
 
   Number of arguments is assumed to be 2.
@@ -202,8 +189,6 @@ Usage:
     conv(<expr> <expr>)
 
 ## del
-
-Operator: del
   Returns map value based on map given as 1st argument from
   which key-value pair defined by key given as 2nd argument
   is removed.
@@ -223,8 +208,6 @@ Usage:
     del(<map> <key>)
 
 ## dell
-
-Operator: dell
   Similar to del-operator that produces map (based on map
   given as 1st argument) from which key-value pair defined
   by key given as 2nd argument
@@ -249,8 +232,6 @@ Usage:
     dell(<map> <key>)
 
 ## div
-
-Operator: div
   Performs arithmetic division operation for two input arguments so
   that 1st argument is dividend and 2nd argument is divisor.
   Both arguments need to be of same type.
@@ -274,8 +255,6 @@ Usage:
     div(<expr-1> <expr-2>)
 
 ## empty
-
-Operator: empty
   Returns true if list/map is empty, false otherwise.
 
   Number of arguments need to be 1. Argument is assumed
@@ -287,8 +266,6 @@ Usage:
     empty(<expr>)
 
 ## eq
-
-Operator: eq
   Evaluates two arguments and compares resulting values.
   Number of arguments need to be 2.
   Return value is boolean type:
@@ -302,8 +279,6 @@ Usage:
 Note. not all types are comparable (function/procedure values)
 
 ## error
-
-Operator: error
   Generates runtime error. Prints string representation
   of possible arguments.
 
@@ -325,8 +300,6 @@ Usage:
     error(<expr> <expr> <expr> ...)
 
 ## eval
-
-Operator: eval
   Evaluates expression given as string argument and returns resulted
   value of evaluation.
 
@@ -343,8 +316,6 @@ Usage:
     eval(<string-expression>)
 
 ## extend
-
-Operator: extend
   Returns list containing items which are items of lists which are
   given as arguments.
 
@@ -364,8 +335,6 @@ Usage:
     extend(<list-expr> <list-expr> ...)
 
 ## find
-
-Operator: find
   Returns list of index values (int) which point the locations
   of values (defined by 2nd argument) in list/string (1st argument).
   Finds equal values in list and returns indexes to those in list.
@@ -381,8 +350,6 @@ Usage:
     find(<list/string-expr> <index-expr>)
 
 ## float
-
-Operator: float
   Constructs float value. Converts int value given as argument to corresponding
   float value (if float value is given then same is returned).
 
@@ -393,8 +360,6 @@ Usage:
     float(<expr>)
 
 ## ge
-
-Operator: ge
   Returns true if 1st argument is greater than or equal to 2nd argument (in arithmetic sense),
   false otherwise.
 
@@ -406,8 +371,6 @@ Usage:
     ge(<expr> <expr>)
 
 ## get
-
-Operator: get
   Gets value for given key from map. If key is not found
   runtime error is generated.
 
@@ -426,8 +389,6 @@ Usage:
     get(<map> <key>)
 
 ## getl
-
-Operator: getl
   Gets value for given key from map. Returns result as
   list of two items where 1st item (boolean) is true if key was
   found in map, otherwise false. Second item in list is corresponding
@@ -452,8 +413,6 @@ Usage:
     getl(<map> <key>)
 
 ## gt
-
-Operator: gt
   Returns true if 1st argument is greater than 2nd argument (in arithmetic sense),
   false otherwise.
 
@@ -465,8 +424,6 @@ Usage:
     gt(<expr> <expr>)
 
 ## head
-
-Operator: head
   Returns 1st item from list which is given as argument.
 
   Number of arguments need to be 1. Argument is assumed
@@ -480,8 +437,6 @@ Usage:
     head(<list-expr>)
 
 ## help
-
-Operator: help
   Returns documentation about certain language topic
   as string or in some cases list of strings.
   See more information by help().
@@ -498,8 +453,6 @@ Usage:
     help(<topic-as-string>)
 
 ## if
-
-Operator: if
   Evaluates 1st argument and based on value evaluates eiher 2nd
   or 3rd argument. It's assumed that 1st argument evalutes to
   boolean value:
@@ -515,8 +468,6 @@ Usage:
     if(<condition-expression> <expr-1> <expr-2>)
 
 ## imp
-
-Operator: imp
   Imports module by using operator imp.
   First argument is symbol which is name of module.
   Module is returned as map in which:
@@ -552,8 +503,6 @@ Usage:
     imp(<symbol>)
 
 ## in
-
-Operator: in
   Returns true if 2nd argument is included in list, map or string given
   as 1st argument. Inclusion means:
     - for list: value equals to some value in list
@@ -574,8 +523,6 @@ Usage:
     in(<list/map/string-expr> <expr>)
 
 ## ind
-
-Operator: ind
   Returns value in list/string (given as 1st argument) located
   in location defined by index value given as 2nd argument (int).
   This means that if 1st argument is:
@@ -595,8 +542,6 @@ Usage:
     ind(<list/string-expr> <index-expr>)
 
 ## keys
-
-Operator: keys
   Returns all keys of map (given as argument) as list.
   There's not any particular order guaranteed in list.
 
@@ -610,8 +555,6 @@ Example:
 Usage: keys(<map>)
 
 ## keyvals
-
-Operator: keyvals
   Returns all key-value pairs of map (given as argument) as lists.
   There's not any particular order guaranteed in list.
   Each key-value pair is represented as its own list (of 12 items):
@@ -629,8 +572,6 @@ Example:
 Usage: keyvals(<map>)
 
 ## last
-
-Operator: last
   Returns last item from list which is given as argument.
 
   Number of arguments need to be 1. Argument is assumed
@@ -642,8 +583,6 @@ Note. if list is empty runtime error is generated.
 Usage: last(<list-expr>)
 
 ## le
-
-Operator: le
   Returns true if 1st argument is less than or equal to 2nd argument (in arithmetic sense),
   false otherwise.
 
@@ -653,8 +592,6 @@ Operator: le
 Usage: le(<expr> <expr>)
 
 ## len
-
-Operator: len
   Returns length of list/map/string.
 
   Number of arguments need to be 1. Argument is assumed
@@ -667,8 +604,6 @@ Operator: len
 Usage: len(<expr>)
 
 ## let
-
-Operator: let
   Let-definition by using operator let.
   First argument is symbol for which value is assigned
   from evaluating expression given as 2nd argument.
@@ -692,8 +627,6 @@ Example:
 Usage: let(<symbol> <expr>)
 
 ## list
-
-Operator: list
   Creates list value. Arguments can be of any type.
   Arguments are evaluated to values which are put to list.
   Order of items in list is order of arguments.
@@ -704,8 +637,6 @@ Operator: list
 Usage: list(<expr-1> <expr-2> <expr-2> ...)
 
 ## lt
-
-Operator: lt
   Returns true if 1st argument is less than 2nd argument (in arithmetic sense),
   false otherwise.
 
@@ -715,8 +646,6 @@ Operator: lt
 Usage: lt(<expr> <expr>)
 
 ## map
-
-Operator: map
   Creates (persistent) map. Arguments are interpreted so that n:th
   (0, 2, 4, ...) argument is key and following argument is corresponding value
   (n+1:th: 1, 3, 5, ...). If no arguments are given then empty map
@@ -741,8 +670,6 @@ Example:
 Usage: map(<key> <value> <key> <value> ...)
 
 ## minus
-
-Operator: minus
   Performs arithmetic subtraction operation for two input
   arguments so that 2nd argument is subtracted from 1st one.
   Both arguments need to be of same type.
@@ -757,8 +684,6 @@ Operator: minus
 Usage: minus(<expr-1> <expr-2>)
 
 ## mod
-
-Operator: mod
   Performs modulo operation for two input arguments, result is
   remainder of division operation where 1st argument is dividend
   and 2nd argument is divisor.
@@ -773,8 +698,6 @@ Note. If divisor is zero (int or float) runtime error
 Usage: mod(<expr-1> <expr-2>)
 
 ## mul
-
-Operator: mul
   Performs arithmetic multiplication operation.
   Input arguments can be of type:
     - int
@@ -787,8 +710,6 @@ Operator: mul
 Usage: mul(<expr-1> <expr-2> <expr-3> ...)
 
 ## name
-
-Operator: name
   Return string representation of symbol given as argument.
 
   Number of arguments is assumed to be 1.
@@ -803,8 +724,6 @@ Note. argument is not evaluated
 Usage: name(<symbol>)
 
 ## not
-
-Operator: not
   Performs logical not -operation for argument.
   Argument is assumed to be boolean expression.
   Number of arguments need to be 1.
@@ -815,8 +734,6 @@ Operator: not
 Usage: not(<boolean-expr>)
 
 ## or
-
-Operator: or
   Performs logical or -operation for arguments.
   All arguments are assumed to be boolean expressions.
   Number of arguments need to be at least 1.
@@ -830,8 +747,6 @@ Note. or -operator stops evaluating any more input arguments
       after any input expression evaluates to true.
 
 ## plus
-
-Operator: plus
   Performs either arithmetic sum operation or string concatenation
   depending on input argument types.
   All arguments need to be of same type.
@@ -847,8 +762,6 @@ Operator: plus
 Usage: plus(<expr-1> <expr-2> <expr-3> ...)
 
 ## print
-
-Operator: print
   Concatenates string representations of arguments and prints that
   to screen/stdout.
 
@@ -868,8 +781,6 @@ Note. As print is meant to be used for debugging purposes (stdio having better
 Usage: print(<expr> <expr> <expr> ...)
 
 ## put
-
-Operator: put
   Puts key-value pair to map. First argument is map, 2nd argument
   is key and 3rd argument is value.
   Map item value can be of any type but map key can be only:
@@ -886,8 +797,6 @@ Operator: put
 Usage: put(<map> <key> <value>)
 
 ## recv
-
-Operator: recv
   Receives value from channel (given as argument). Blocks until
   there's value available in channel.
 
@@ -899,8 +808,6 @@ Note. recv is not allowed to be called from function (only from procedure).
 Usage: recv(<channel-expr>)
 
 ## rest
-
-Operator: rest
   Returns rest of the list given as argument, excluding 1st item
   (head) of list.
 
@@ -913,8 +820,6 @@ Note. if list is empty runtime error is generated.
 Usage: rest(<list-expr>)
 
 ## reverse
-
-Operator: reverse
   Returns list given as argument in reverse order.
 
   Number of arguments need to be 1. Argument is assumed to be list.
@@ -927,8 +832,6 @@ Examples:
 Usage: reverse(<list-expr>)
 
 ## rrest
-
-Operator: rrest
   Returns list which is equal to list given as argument but last item
   not included.
 
@@ -944,8 +847,6 @@ Note. If list given as argument is empty runtime error is generated
 Usage: rrest(<list-expr>)
 
 ## select
-
-Operator: select
   Receives input value from any of several channels and calls channel specific
   handler function/procedure. Channels and handler functions/procedures can be given as separate
   arguments or as two lists containing channels and handlers. Return value of
@@ -973,8 +874,6 @@ Usage: select(
        select(<list-of-channels-expr> <list-of-handlers-expr>)
 
 ## send
-
-Operator: send
   Evaluates and sends value (given as 2nd argument) to channel
   (given as 1st argument). Blocks execution until receiving
   fiber reads channel.
@@ -987,8 +886,6 @@ Note. send is not allowed to be called from function (only from procedure).
 Usage: send(<channel-expr> <expr>)
 
 ## slice
-
-Operator: slice
   Returns "slice" (sub-list/sub-string) of list/string (1st argument)
   defined by 2nd argument, and optionally by 3rd argument.
   2nd argument defines starting index from where rest of items
@@ -1018,8 +915,6 @@ Usage: slice(<list/string-expr> <begin-index-expr>)
        slice(<list/string-expr> <begin-index-expr> <end-index-expr>)
 
 ## spawn
-
-Operator: spawn
   Starts fiber (lightweight unit of execution thread) for each argument
   to evaluate that argument.
 
@@ -1032,8 +927,6 @@ Note. spawn is not allowed to be called from function (only from procedure).
 Usage: spawn(<expr> <expr> <expr> ...)
 
 ## split
-
-Operator: split
   Returns list of substrings that result from splitting string given
   as 1st argument by string given as 2nd argument.
   If there's just one argument then splitting is made by one or more
@@ -1057,8 +950,6 @@ Usage: split(<string-expr> <string-expr>)
        split(<string-expr>)
 
 ## sprintf
-
-Operator: sprintf
   Formats according to a format specifier and returns the resulting string.
   First argument is format string and following arguments are operands
   for formation.
@@ -1075,8 +966,6 @@ Example:
 Usage: sprintf(<format-string> <expr> <expr> ...)
 
 ## str
-
-Operator: str
   Return string representation of argument.
 
   Number of arguments is assumed to be 1.
@@ -1085,8 +974,6 @@ Operator: str
 Usage: str(<expr>)
 
 ## symval
-
-Operator: symval
   Symval returns value represented by symbol name given as string argument.
 
   Requires 1 argument, argument is assumed to be string type.
@@ -1104,8 +991,6 @@ Example:
 Usage: symval(<string-expr>)
 
 ## try
-
-Operator: try
   Catches runtime error if such happens during evaluation of 1st argument. If no
   runtime error happens then try returns evaluated value of 1st argument.
   If runtime error happens then runtime error text is returned (as string value)
@@ -1123,8 +1008,6 @@ Usage: try(<expr>)
        try(<expr> <expr>)
 
 ## type
-
-Operator: type
   Returns type of value evaluated from argument expression.
 
   Number of arguments need to be 1.
@@ -1148,8 +1031,6 @@ Note. Runtime error is generated in case type -operator is called
 Usage: type(<expr>)
 
 ## vals
-
-Operator: vals
   Returns all values of map (given as argument) as list.
   There's not any particular order guaranteed in list.
 
@@ -1163,8 +1044,6 @@ Example:
 Usage: vals(<map>)
 
 ## while
-
-Operator: while
   Similar to call -operator but can be used for "tail call optimization".
   if condition (1st argument) is true while reconstructs current call frame
   by re-evaluating all current frame call arguments with ones following
