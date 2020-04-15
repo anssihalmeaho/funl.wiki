@@ -178,6 +178,10 @@ type | Returns type of value
 vals | All values of map as list
 while | Similar to call -operator used for tail call optimization
 
+Here is more description about how operators are used:
+
+* [operators explained](https://github.com/anssihalmeaho/funl/wiki/Operators-explained)
+
 # Syntax specialities
 ## List expansion
 List can be expanded to separate items by using expander ":" character. 
