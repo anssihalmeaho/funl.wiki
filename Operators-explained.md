@@ -376,7 +376,9 @@ Operator: find
 
 Note. if value is not found in list/string then empty list is returned
 
-Usage: find(<list/string-expr> <index-expr>)
+Usage: 
+
+    find(<list/string-expr> <index-expr>)
 
 ## float
 
@@ -386,7 +388,9 @@ Operator: float
 
   Requires 1 argument. Return value type is float.
 
-Usage: float(<expr>)
+Usage: 
+
+    float(<expr>)
 
 ## ge
 
@@ -397,7 +401,9 @@ Operator: ge
   Number of arguments is assumed to be 2.
   Arguments are assumed to be int or float type.
 
-Usage: ge(<expr> <expr>)
+Usage: 
+
+    ge(<expr> <expr>)
 
 ## get
 
@@ -411,10 +417,13 @@ Operator: get
   Return value is value corresponding to key.
 
 Example:
-  get(map(1 2 3 4) 1) -> 2
-  get(map(1 2 3 4) 10) -> Runtime error:  get: key not found (10)
 
-Usage: get(<map> <key>)
+    get(map(1 2 3 4) 1) -> 2
+    get(map(1 2 3 4) 10) -> Runtime error:  get: key not found (10)
+
+Usage: 
+
+    get(<map> <key>)
 
 ## getl
 
@@ -433,11 +442,14 @@ Operator: getl
       otherwise false value
 
 Example:
-  getl(map(1 2 3 4) 1) -> list(true, 2)
-  getl(map(1 2 3 4) 10) -> list(false, false)
-  is-key-found value = getl(map(1 2 3 4) 1):
 
-Usage: getl(<map> <key>)
+    getl(map(1 2 3 4) 1) -> list(true, 2)
+    getl(map(1 2 3 4) 10) -> list(false, false)
+    is-key-found value = getl(map(1 2 3 4) 1):
+
+Usage: 
+
+    getl(<map> <key>)
 
 ## gt
 
@@ -448,7 +460,9 @@ Operator: gt
   Number of arguments is assumed to be 2.
   Arguments are assumed to be int or float type.
 
-Usage: gt(<expr> <expr>)
+Usage: 
+
+    gt(<expr> <expr>)
 
 ## head
 
@@ -461,7 +475,9 @@ Operator: head
 
 Note. if list is empty runtime error is generated.
 
-Usage: head(<list-expr>)
+Usage: 
+
+    head(<list-expr>)
 
 ## help
 
@@ -476,8 +492,10 @@ Operator: help
     - string
     - list (of strings)
 
-Usage: help()
-       help(<topic-as-string>)
+Usage: 
+
+    help()
+    help(<topic-as-string>)
 
 ## if
 
@@ -492,7 +510,9 @@ Operator: if
   Return value is evaluated value of either 2nd or 3rd argument
   expression.
 
-Usage: if(<condition-expression> <expr-1> <expr-2>)
+Usage: 
+
+    if(<condition-expression> <expr-1> <expr-2>)
 
 ## imp
 
@@ -503,12 +523,16 @@ Operator: imp
     - keys are names of functions/procedures/other values (as string)
     - corresponding values are function/procedure/other values
 
-  import stdfiles
+    import stdfiles
+
   is equivalent to:
-  my-file-mod = imp(stdfiles)
+
+    my-file-mod = imp(stdfiles)
+
   usage is via map:
-  call(get(my-file-mod 'cwd'))
-  same as -> call(stdfiles.cwd)
+
+    call(get(my-file-mod 'cwd'))
+    same as -> call(stdfiles.cwd)
 
   There must be 1 argument which is symbol representing
   module name to be imported.
@@ -519,10 +543,13 @@ Note. if module of given symbol is not found then
       runtime error is generated.
 
 Example:
-  imp(stdlog) -> map('get-logger' : ext-proc, 'get-default-logger' : ext-proc)
-  imp(not-to-found) -> Runtime error:  Module not found: not-to-found
 
-Usage: imp(<symbol>)
+    imp(stdlog) -> map('get-logger' : ext-proc, 'get-default-logger' : ext-proc)
+    imp(not-to-found) -> Runtime error:  Module not found: not-to-found
+
+Usage: 
+
+    imp(<symbol>)
 
 ## in
 
@@ -542,7 +569,9 @@ Note. In case 1st argument is type of string then it's assumed
       that 2nd argument is also type of string
       (otherwise runtime error is generated)
 
-Usage: in(<list/map/string-expr> <expr>)
+Usage: 
+
+    in(<list/map/string-expr> <expr>)
 
 ## ind
 
@@ -561,7 +590,9 @@ Operator: ind
 Note. If index defined by 2nd argument points outside the limits
       of list/string then runtime error is generated
 
-Usage: ind(<list/string-expr> <index-expr>)
+Usage: 
+
+    ind(<list/string-expr> <index-expr>)
 
 ## keys
 
