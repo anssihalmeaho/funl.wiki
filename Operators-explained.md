@@ -238,6 +238,7 @@ Usage:
   Input arguments can be of type:
   * int
   * float
+
   If both arguments are of type int then result is of type int,
   otherwise result is of type float.
   In case of division of two int's result is quotient of division
@@ -473,6 +474,8 @@ Usage:
   Module is returned as map in which:
   * keys are names of functions/procedures/other values (as string)
   * corresponding values are function/procedure/other values
+
+  Example:
 
     import stdfiles
 
