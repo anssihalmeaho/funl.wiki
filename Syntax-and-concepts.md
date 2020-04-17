@@ -55,8 +55,8 @@ No other let definition with same symbol can exist in same scope.
 # Symbol
 Symbol consists of alphanumeric characters and in addition "_" and "-" characters.
 Symbols are given in:
-1. let definitions (my-num = 10, where my-num is symbol)
-2. function/procedure arguments (func(p1 p2) list(p1 p2) end, where p1 and p2 are symbols)
+1. let definitions (_my-num = 10_, where my-num is symbol)
+2. function/procedure arguments (_func(p1 p2) list(p1 p2) end_, where p1 and p2 are symbols)
 
 Symbol in some imported namespace can be referenced via import path.
 Import path has one or more module names separated with dot and actual symbol name as last. 
