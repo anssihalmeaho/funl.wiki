@@ -96,7 +96,7 @@ channel | channel value
 external procedure | procedure or function implemented with Go
 opaque value | transparent value which implementation is visible in external procedure
 
-## String values
+## Strings
 [String values](https://github.com/anssihalmeaho/funl/wiki/Strings)
 
 # Operators
