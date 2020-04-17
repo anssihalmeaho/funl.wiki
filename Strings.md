@@ -20,6 +20,7 @@ Escape value | Description
 \r           | carriage return
 \v           | vertical tab
 
+## Useful operators for strings
 Following operators are useful for string manipulation:
 
 * sprintf : formatted strings
@@ -31,4 +32,14 @@ Following operators are useful for string manipulation:
 * slice : define substring by giving index limits
 * find : find substring in string
 * ind : give character in location defined by index (character is string of length 1)
+
+## stdstr for more string related operations
+Standard library **stdstr** contains additional services for string handling.
+
+Example:
+
+    import stdstr
+    call(stdstr.uppercase 'this is changed to uppercase')
+
+    -> 'THIS IS CHANGED TO UPPERCASE'
 
