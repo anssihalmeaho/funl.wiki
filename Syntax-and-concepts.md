@@ -201,8 +201,8 @@ Examples:
     plus(l:) # is same as plus(1 2 3)
     plus(list(10 20): l:) # is same as plus(10 20 1 2 3)
 
-    x y z = list(1 2 3): # x -> 1, y -> 2, z -> 3 
-    x _ _ = list(1 2 3): # x -> 1, 2 and 3 ignored
+    x y z = list(1 2 3):   # sets x -> 1, y -> 2, z -> 3 
+    x _ _ = list(1 2 3):   # sets x -> 1, items 2 and 3 are ignored
 
 ## Separators: whitespace vs. comma
 Separation of items is needed in:
