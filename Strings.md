@@ -3,6 +3,8 @@ String values are represented inside single quotes ('), for example:
 
     'this is text string'
 
+String values are immutable.
+
 ## Escape characters
 With backslash character (\\) next character can be escaped, for example:
 
