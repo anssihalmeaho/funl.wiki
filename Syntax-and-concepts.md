@@ -99,6 +99,9 @@ opaque value | transparent value which implementation is visible in external pro
 ## Strings
 [String values](https://github.com/anssihalmeaho/funl/wiki/Strings)
 
+## Maps
+[Map values](https://github.com/anssihalmeaho/funl/wiki/Map)
+
 # Operators
 Operator call takes zero or more arguments (expressions). Argument expressions
 may or may not be evaluated by operator.
