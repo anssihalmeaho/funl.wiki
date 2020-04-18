@@ -18,6 +18,5 @@ Example:
 Maps are persistent meaning that map values cannot be modified. Adding to map or deleting from map produce new map value leaving original map as it is, so maps are effectively immutable. Performance penalty (copying data) is avoided by usage of structural sharing so that parts of data is shared between versions of maps.
 
 Implementation of map is based on persistent red-black tree presented by Chris Okasaki in his book _Purely Functional Data Structures_.
-(https://www.cambridge.org/core/books/purely-functional-data-structures/0409255DA1B48FA731859AC72E34D494)
-
+[Okasaki, Chris (1998). Purely functional data structures (1 ed.). Cambridge, U.K.: Cambridge University Press. ISBN 9780521631242](https://www.cambridge.org/core/books/purely-functional-data-structures/0409255DA1B48FA731859AC72E34D494)
 
