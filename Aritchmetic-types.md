@@ -16,7 +16,7 @@ Following operators are useful for int- and float-values:
 * div : arithmetic division
 * mod : modulo (**only for int**)
 * gt : greater than -comparison
-* ge : gretater than or equal -comparison
+* ge : greater than or equal -comparison
 * lt : less than -comparison
 * le : less than or equal -comparison
 * eq : equality check
