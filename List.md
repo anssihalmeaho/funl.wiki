@@ -26,7 +26,7 @@ Following operators are useful for list:
 
 
 
-List is persistent so list value is immutable, meaning that list value cannot be modified. Additions, removing extending etc. operations return new list value (original list value remaining the same).
+List is persistent so list value is immutable, meaning that list value cannot be modified. Additions, removing, extending etc. operations return new list value (original list value remaining the same).
 
 List is implemented as kind of double-ended queue, so that performance penalty (copying data) is avoided by using _structural sharing_ so that parts of data is shared between versions of lists.
 
