@@ -1,5 +1,24 @@
 # List
 List is container of values in which order of items in maintained. List items can be values of any type.
+One list value may conatin different types of values, example:
+
+    ./funla -eval "list('some text' 100 0.5 chan() list(1 2) map(1 2) proc() 'ok' end)"
+    list('some text', 100, 0.5, chan-value, list(1, 2), map(1 : 2), func-value: file:  line: 1 pos: 78)
+
+## Operators for list
+Following operators are useful for list:
+
+* list : creates new list
+* head : first item in list
+* rest : rest of the list excluding first item
+* rrest : rest of the list excluding last item
+* last : last item in list
+* len : number of items in list
+* empty : is list empty
+* extend : extend several lists to one list
+* add : adds value to front of list
+* reverse : list in reversed order
+* in : inquiry for value being in list
 
 List is persistent so list value is immutable, meaning that list value cannot be modified. Additions, removing extending etc. operations return new list value (original list value remaining the same).
 
