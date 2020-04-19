@@ -108,6 +108,9 @@ opaque value | transparent value which implementation is visible in external pro
 ## Maps
 [Map values](https://github.com/anssihalmeaho/funl/wiki/Map)
 
+## Functions and Procedures
+[Function and Procedure values](https://github.com/anssihalmeaho/funl/wiki/Functions-and--Procedures)
+
 # Operators
 Operator call takes zero or more arguments (expressions). Argument expressions
 may or may not be evaluated by operator.
