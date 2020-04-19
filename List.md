@@ -13,7 +13,7 @@ Following operators are useful for list:
 * rest : rest of the list excluding first item
 * rrest : rest of the list excluding last item
 * last : last item in list
-* add : adds value to front of list
+* add : adds value to the front of list
 * append : appends value to the end of list
 * extend : extend several lists to one list
 * reverse : list in reversed order
