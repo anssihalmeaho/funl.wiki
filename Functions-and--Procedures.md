@@ -21,6 +21,9 @@ Example of function:
     
     call(my-function 'first arg' 'second arg')  # call function
 
+TBD: example procedure/closure/sub-function
+TBD: func/proc syntactical structure
+
 ## Difference between functions and procedures
 Difference between functions and procedures is that functions are _referentially transparent_ (pure) while procedures may not be. There are several implications from that:
 
@@ -31,7 +34,7 @@ So FunL divides code to pure functional part and to impure part which may have s
 
 ## call operator
 Calling func/proc happens by applying call -operator for func/proc value
-argslist
+TBD: argslist usage
 
 ## while operator
 
