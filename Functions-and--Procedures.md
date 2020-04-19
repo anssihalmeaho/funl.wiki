@@ -10,6 +10,17 @@ Functions and procedures are first class values in FunL. Functions and procedure
 
 Function/procedure values are always closures as value contains its surrounding scope (referencing environment).
 
+Example of function:
+
+    my-function = func(p1 p2)
+      import mymodule
+      ret-value = call(mymodule.some-function p1 p2)
+      
+      sprintf('result = %s' str(ret-value))  # this is function body
+    end
+    
+    call(my-function 'first arg' 'second arg')  # call function
+
 ## Difference between functions and procedures
 Difference between functions and procedures is that functions are _referentially transparent_ (pure) while procedures may not be. There are several implications from that:
 
@@ -20,6 +31,7 @@ So FunL divides code to pure functional part and to impure part which may have s
 
 ## call operator
 Calling func/proc happens by applying call -operator for func/proc value
+argslist
 
 ## while operator
 
