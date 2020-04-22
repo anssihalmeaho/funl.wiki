@@ -186,5 +186,41 @@ Example:
     call(calc-sum list(10 25 100 75))
     -> 210
 
+Another usage for _while_ could be in case some fiber or procedure is receiving inputs
+in asynchronous event loop (for example from channel) endlessly.
+
+Example: fiber is spawned to produce numbers to channel after every one second,
+main procedure remains reading from channel endlessly:
+
+    receiver = proc(ch)
+      import stdio
+      call(proc()
+        msg = recv(ch)
+        _ = call(stdio.printf 'received: %d\n' msg)
+        while(true 'never gets this')
+      end)
+    end
+    
+    ticker = proc(ch)
+      import stdtime
+    
+      wait-and-send = proc(count)
+        _ = call(stdtime.sleep 1)  # sleeps 1 second
+        _ = send(ch count)
+        while(true plus(count 1) 'never gets this')
+      end
+    
+      call(wait-and-send 0)
+    end
+    
+    ch = chan()
+    reader-fiber = spawn(call(ticker ch))
+    call(receiver ch)
+    ->
+    received: 0
+    received: 1
+    received: 2
+    ...
+
 ## External functions/procedures
 
