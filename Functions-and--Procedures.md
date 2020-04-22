@@ -167,9 +167,24 @@ Usage of _while_:
       )
     end
 
-TBD. only in body
-1. in channel receiving forever
-2. looping in function
+Iterating over sequence of data would be one use case for _while_ usage.
+
+Example:
+
+    calc-sum = func(num-list)
+      looper = func(nums result-sum)
+        while( not(empty(nums))
+          rest(nums)                   # next value -> nums
+          plus(head(nums) result-sum)  # next value -> result-sum
+          result-sum                   # this is returned
+        )
+      end
+      
+      call(looper num-list 0)
+    end
+    
+    call(calc-sum list(10 25 100 75))
+    -> 210
 
 ## External functions/procedures
 
