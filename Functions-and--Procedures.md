@@ -98,10 +98,78 @@ Difference between functions and procedures is that functions are _referentially
 So FunL divides code to pure functional part and to impure part which may have side-effects.
 
 ## call operator
-Calling func/proc happens by applying call -operator for func/proc value
-TBD: argslist usage
+Calling func/proc is made by applying _call_ -operator for function/procedure value.
+
+    call(<function/procedure> <argument-expression> <argument-expression> ...)
+
+All arguments (expressions) are evaluated before entering function/procedure, so
+function/procedure implementation sees arguments as (evaluated) values.
+In function/procedure local namespace is populated with imports and let-defintions
+and after that function/procedure body is evaluated and result of that is returned
+as value.
+
+### Using argslist() to access arguments
+Arguments of function/procedure call can be accessed also by using _argslist_ -operator.
+It returns argument values in list.
+
+Example:
+
+    my-function = func()  # could be also for example: my-function = func(a b c)
+      argslist()
+    end
+    
+    call(my-function 1 2 3)
+    -> list(1, 2, 3)
+
+
+Variadic functions/procedures (variable number of arguments) can be implemented 
+with _argslist_, example of middle procedure which prints argument list and
+forwards arguments to function:
+
+    my-function = func(a b c)
+	    list(a b c)
+    end
+    
+    my-middle-procedure = proc()
+      args = argslist()
+      import stdio
+      _ = call(stdio.printline 'middle procedure: args: ' args)
+      
+      call(my-function args:)
+    end
+    
+    call(my-middle-procedure 1 2 3)
+    -> middle procedure: args: list(1, 2, 3)
+       list(1, 2, 3)
 
 ## while operator
+Recursive function/procedure calls has no limits for stack usage and usually
+in functional languages this is solved usually by using "tail call recursion".
+In FunL this effect of "tail call recursion" is achieved by using _while_ -operator.
+Using _while_ is much like function/procedure calling itself with _call_ -operator,
+difference is that in _while_ current call frame arguments are overwritten with
+new values from _while_ arguments and let-definitions are re-evaluated to new
+values.
 
-## external functions/procedures
+**Note**. _while_ can only be used in function/procedure body (not in let-definition
+or in operator call argument)
+
+Usage of _while_:
+
+    func/proc(<arg-1> <arg-2>)
+      import <module>  # imports remain same
+      <symbol> = <expression>  # symbol value is re-evaluated
+
+      while( <condition>  # as long as condition is true current frame re-evaluated
+        <new-arg-1>  # new value for argument
+        <new-arg-2>  # new value for argument
+        <result-value>  # result value to be returned from function
+      )
+    end
+
+TBD. only in body
+1. in channel receiving forever
+2. looping in function
+
+## External functions/procedures
 
