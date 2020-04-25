@@ -174,6 +174,11 @@ Example:
     
     endns
 
+And running it results:
+
+    req-reply: got response: this is ok reply
+    req-reply: timeout
+    true
 
 ## Catching runtime errors
 Runtime error in main program (fiber) causes whole program to exit. Runtime error
