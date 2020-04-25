@@ -68,12 +68,14 @@ With option **-mod** some other namespace/module can be given as target.
 
 With option **-name** some other procedure/function (than "**main**") can be given as entrypoint.
 
+With option **-args** arguments can be given to entrypoint function/procedure.
+
 Example: give module name from which execution is started:
 
     ./funla -mod=mymodule  
-        -> execution starts in mymodule -module, function/procedure is main
+        -> execution starts in mymodule -module, entrypoint function/procedure is main
     ./funla -mod=mymodule
-        -> execution starts in mymodule -module, function/procedure is main
+        -> execution starts in mymodule -module, entrypoint function/procedure is main
     ./funla -mod=mymodule -name=my-adder -args="1 2" 
-        -> execution starts in mymodule, from function/procedure my-adder, arguments are 1 and 2
+        -> execution starts in mymodule, entrypoint function/procedure my-adder, arguments are 1 and 2
 
