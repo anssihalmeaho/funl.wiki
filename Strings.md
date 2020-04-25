@@ -25,15 +25,15 @@ Escape value | Description
 ## Useful operators for strings
 Following operators are useful for string manipulation:
 
-* sprintf : formatted strings
-* plus : concatenation of strings
-* len : length of string
-* in : substring query
-* str : converting other type of value to string
-* split : split string into parts defined by separator string
-* slice : define substring by giving index limits
-* find : find substring in string
-* ind : give character in location defined by index (character is string of length 1)
+* **sprintf** : formatted strings
+* **plus** : concatenation of strings
+* **len** : length of string
+* **in** : substring query
+* **str** : converting other type of value to string
+* **split** : split string into parts defined by separator string
+* **slice** : define substring by giving index limits
+* **find** : find substring in string
+* **ind** : give character in location defined by index (character is string of length 1)
 
 ## stdstr for more string related operations
 Standard library **stdstr** contains additional services for string handling.
