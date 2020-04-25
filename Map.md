@@ -20,7 +20,8 @@ Maps are persistent meaning that map values cannot be modified. Adding to map or
 Implementation of map is based on persistent red-black tree presented by Chris Okasaki in his book _Purely Functional Data Structures_.
 [Okasaki, Chris (1998). Purely functional data structures (1 ed.). Cambridge, U.K.: Cambridge University Press. ISBN 9780521631242](https://www.cambridge.org/core/books/purely-functional-data-structures/0409255DA1B48FA731859AC72E34D494)
 
-Deletion of key-value pair remains complicated in Okasaki's solution and that is solved in FunL by using "tombstone" method so that by default key-value is not removed but marked as being deleted. When number of deletions exceed certain limit new map is created.
+Deletion of key-value pair remains complicated in Okasaki's solution and that is solved in FunL by using "tombstone" method so that by default key-value is not removed but marked as being deleted (this is done by path copying as in insertion as original map can not be modified).
+When number of deletions exceed certain limit new map is created so that items which are marked as deleted are not included.
 
 ## Operators for map
 Following operators are useful for map:
@@ -36,4 +37,5 @@ Following operators are useful for map:
 * **keys** : list of all keys in map
 * **keyvals** : list of all key-value pairs in list (pair as list of two items)
 * **len** : number of key-value pairs in map
+* **empty** : has map any key-value pairs
 
