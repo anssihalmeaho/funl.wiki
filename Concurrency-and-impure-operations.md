@@ -117,6 +117,9 @@ Example:
     
     endns
 
+And running it results:
+
+    'sum is 34'
 
 ## Receiving from channels with select
 ...example...
