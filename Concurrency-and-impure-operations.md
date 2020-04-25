@@ -8,11 +8,11 @@ as Go's channels.
 
 Operators to be used for fibers and channel communication:
 
-* _spawn_ : creates fiber
-* _chan_ : creates channel
-* _send_ : puts value to channel
-* _recv_ : gets value from channel
-* _select_ : receives from several channels and calls related function/procedure
+* **spawn** : creates fiber
+* **chan** : creates channel
+* **send** : puts value to channel
+* **recv** : gets value from channel
+* **select** : receives from several channels and calls related function/procedure
 
 Fiber spawning and channel communication are not allowed to be done in
 functions as those may cause side-effects.
