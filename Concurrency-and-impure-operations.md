@@ -129,7 +129,51 @@ Main fiber makes request twice to responder. Request is made by sending request 
 channel and setting timer and waiting answer from responder of timer in _select_.
 So first time respond comes but second time timer expires (which sends value to timer
 channel).
- 
+
+Example:
+
+    ns main
+    
+    responder = proc(ch)
+      request = recv(ch)
+      replych = get(request 'replych')
+      _ = send(replych 'this is ok reply')
+      recv(ch)
+      # then exiting from fiber, not responding anymore
+    end
+    
+    second = 1000000000
+    
+    make-requests = proc(ch)
+      replych = chan()
+      
+      request-and-wait-reply = proc()
+        request = map('replych' replych)
+        _ = send(ch request)
+        timeout-ch = chan()
+    
+        import stdtime
+        _ = call(stdtime.newtimer mul(1 second) timeout-ch 'timeout')
+    
+        select(
+          replych     func(v) sprintf('got response: %s' str(v)) end
+          timeout-ch  func(v) v end
+        )
+      end
+    
+      _ = print('req-reply: ' call(request-and-wait-reply))
+      _ = print('req-reply: ' call(request-and-wait-reply))
+      true
+    end
+    
+    main = proc()
+      ch = chan()
+      resp-fib = spawn(call(responder ch))
+      call(make-requests ch)
+    end
+    
+    endns
+
 
 ## Catching runtime errors
 Runtime error in main program (fiber) causes whole program to exit. Runtime error
