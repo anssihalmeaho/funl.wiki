@@ -19,10 +19,12 @@ functions as those may cause side-effects.
 
 ## Persistent data is safe for concurrent access
 Maps, lists and strings are immutable values in FunL so those can be accessed
-simultaneously by several fibers. 
-**Note**. Implementation doesn't need to even lock access to those because
-_structural sharing_ is utilized. Immutability of strings is inherited from
-Go's string implementation (string are immutable in Go).
+simultaneously by several fibers.
+ 
+**Note**. implementation doesn't need to use any mutexes or other locking in order to access those
+datastructures because _structural sharing_ is utilized. 
+
+Immutability of strings is inherited from Go's string implementation (string are immutable in Go).
 
 ## Using fibers sending and receiving via channels
 ...examples...
