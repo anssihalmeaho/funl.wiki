@@ -62,11 +62,11 @@ Run source file (_somesource.fnl_):
         -> execution starts in main function/procedure, namespace in somesource.fnl is main
 
 By default result of evaluation (value returned from entrypoint function/procedure) is printed
-but printing can be disable with **-silent** option.
+but printing can be disabled with **-silent** option.
 
 With option **-mod** some other namespace/module can be given as target. 
 
-With option **-name** some other proc/func (than "**main**") can be given as entrypoint.
+With option **-name** some other procedure/function (than "**main**") can be given as entrypoint.
 
 Example: give module name from which execution is started:
 
