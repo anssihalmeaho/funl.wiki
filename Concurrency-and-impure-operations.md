@@ -27,7 +27,46 @@ datastructures because _structural sharing_ is utilized.
 Immutability of strings is inherited from Go's string implementation (string are immutable in Go).
 
 ## Using fibers sending and receiving via channels
-...examples...
+Here are couple of examples of using fibers and channels:
+
+### ping pong example
+Two fibers are created to exchange increasing counter via channels (each have own channel) until 
+certain counter limit is reached. Main program/fiber sleeps one second so that program doesn't exit
+immediately.
+
+Example:
+
+    ns main
+    
+    wait-and-reply = proc(my-ch peer-ch myname limit)
+      import stdio
+      call(proc()
+        num = recv(my-ch)
+        _ = call(stdio.printf '%s: received: %d\n' myname num)
+        _ = send(peer-ch plus(num 1))
+        while(gt(limit num) 'this value is useless')
+      end)
+    end
+    
+    main = proc()
+      ping-ch pong-ch = list(chan() chan()):
+      limit = 5
+      _ = spawn(
+        # "ping" fiber created
+        call(proc()
+          _ = send(pong-ch 1)
+          call(wait-and-reply ping-ch pong-ch 'ping' limit)		
+        end)
+    
+        # "pong" fiber created
+        call(wait-and-reply pong-ch ping-ch 'pong' limit)
+      )
+      import stdtime
+      call(stdtime.sleep 1)
+    end
+    
+    endns
+
 
 ## Receiving from channels with select
 ...example...
