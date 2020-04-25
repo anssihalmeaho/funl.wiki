@@ -8,21 +8,21 @@ One list value may contain different types of values, for example:
 ## Operators for list
 Following operators are useful for list:
 
-* list : creates new list
-* head : first item in list
-* rest : rest of the list excluding first item
-* rrest : rest of the list excluding last item
-* last : last item in list
-* add : adds value to the front of list
-* append : appends value to the end of list
-* extend : extend several lists to one list
-* reverse : list in reversed order
-* in : inquiry for value being in list
-* ind : returns item locating in index
-* find : finds location(s) of value in list
-* slice : sublist limited by range (indexes)
-* len : number of items in list
-* empty : is list empty
+* **list** : creates new list
+* **head** : first item in list
+* **rest** : rest of the list excluding first item
+* **rrest** : rest of the list excluding last item
+* **last** : last item in list
+* **add** : adds value to the front of list
+* **append** : appends value to the end of list
+* **extend** : extend several lists to one list
+* **reverse** : list in reversed order
+* **in** : inquiry for value being in list
+* **ind** : returns item locating in index
+* **find** : finds location(s) of value in list
+* **slice** : sublist limited by range (indexes)
+* **len** : number of items in list
+* **empty** : is list empty
 
 
 
