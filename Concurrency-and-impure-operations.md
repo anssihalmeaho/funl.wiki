@@ -78,12 +78,44 @@ And run it:
     ping: received: 6
     true
 
-### Worker fibers partition
+### Work partition for several fibers
 Three worker fibers are created so that each is given number for which it needs
 to calculate so-called triangular number (1+2+3+4+...+N) and write result to result channel.
 Main program/fiber is receiving results of workers from one channel and sums those and when
 all result are received sum of all is returned.
 
+Example:
+
+    ns main
+    
+    reply-ch = chan()
+    
+    worker = proc(ch)
+      import stdfu
+      number-list = call(stdfu.generate 0 minus(recv(ch) 1) func(x) plus(x 1) end)
+      send(reply-ch call(stdfu.foreach number-list func(item sum) plus(item sum) end 0))
+    end
+    
+    wait-results = proc(limit)
+      gather = proc(count sum)
+        while( gt(limit count)
+          plus(count 1)
+          plus(sum recv(reply-ch))
+          sum
+        )
+      end
+    
+      call(gather 0 0)
+    end
+    
+    main = proc()
+      ch1 ch2 ch3 = list(chan() chan() chan()):
+      _ = spawn(call(worker ch1) call(worker ch2) call(worker ch3))
+      l = list(send(ch1 2) send(ch2 4) send(ch3 6))
+      sprintf('sum is %d' call(wait-results len(l)))
+    end
+    
+    endns
 
 
 ## Receiving from channels with select
