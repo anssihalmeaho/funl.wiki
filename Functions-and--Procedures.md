@@ -223,4 +223,31 @@ main procedure remains reading from channel endlessly:
     ...
 
 ## External functions/procedures
+External functions/procedures are functions or procedures implemented with Go.
+Those may be used for performance reasons and to extend FunL code to use
+some external services.
+Syntactically external function/procedure usage does not differ from
+using functions/procedures written in FunL, _call_ -operator is applied
+in similar way.
+External procedure values contains:
+
+* Go function which implements external procedure/function
+* boolean field which tells if it's function or procedure
+
+External procedure can not be called from FunL function. External
+function can be called from FunL function or procedure.
+
+From Go external function/procedure implementation is like:
+
+```go
+type ExtProcType struct {
+	Impl       func(*Frame, []Value) Value
+	IsFunction bool
+}
+```
+
+**Note** FunL runtime has no control for verifying external function purity
+so with external function implementation need to be careful about not having
+side-effects.
+
 
