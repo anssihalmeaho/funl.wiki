@@ -189,5 +189,16 @@ Only procedures are allowed to use _try_ -operator (not functions).
 FunL's _try_ -operator is similar to exception concept used in some languages in sense
 that control flow in runtime error situation comes back to _try_ call.
 
-...example...
+Example: Main program/fiber catches runtime error
+
+    error-happens= proc()
+      this-symbol-is-not-found # makes runtime error
+    end
+    
+    main = proc()
+      retvalue = try(call(error-happens) 'this value is returned in case of RTE')
+      retvalue
+    end
+    
+    -> 'this value is returned in case of RTE'
 
