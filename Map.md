@@ -25,15 +25,15 @@ Deletion of key-value pair remains complicated in Okasaki's solution and that is
 ## Operators for map
 Following operators are useful for map:
 
-* map : creates new map
-* put : add key-value pair
-* get : get value for given key
-* getl : get value for given key (and information whether key was found)
-* del : remove key-value pair (by key)
-* dell : remove key-value pair (by key) and information about key found in map
-* in : inquiry for key being in map
-* vals : list of all values in map
-* keys : list of all keys in map
-* keyvals : list of all key-value pairs in list (pair as list of two items)
-* len : number of key-value pairs in map
+* **map** : creates new map
+* **put** : add key-value pair
+* **get** : get value for given key
+* **getl** : get value for given key (and information whether key was found)
+* **del** : remove key-value pair (by key)
+* **dell** : remove key-value pair (by key) and information about key found in map
+* **in** : inquiry for key being in map
+* **vals** : list of all values in map
+* **keys** : list of all keys in map
+* **keyvals** : list of all key-value pairs in list (pair as list of two items)
+* **len** : number of key-value pairs in map
 
