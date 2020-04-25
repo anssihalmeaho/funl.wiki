@@ -67,6 +67,17 @@ Example:
     
     endns
 
+And run it:
+
+    ./funla pingpong.fnl
+    pong: received: 1
+    ping: received: 2
+    pong: received: 3
+    ping: received: 4
+    pong: received: 5
+    ping: received: 6
+    true
+
 
 ## Receiving from channels with select
 ...example...
