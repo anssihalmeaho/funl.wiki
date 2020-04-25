@@ -10,17 +10,17 @@ Examples:
 
 Following operators are useful for int- and float-values:
 
-* plus : arithmetic sum
-* minus : arithmetic subtraction
-* mul : arithmetic multiplication
-* div : arithmetic division
-* mod : modulo (**only for int**)
-* gt : greater than -comparison
-* ge : greater than or equal -comparison
-* lt : less than -comparison
-* le : less than or equal -comparison
-* eq : equality check
-* float : converts int to float
+* **plus** : arithmetic sum
+* **minus** : arithmetic subtraction
+* **mul** : arithmetic multiplication
+* **div** : arithmetic division
+* **mod** : modulo (**only for int**)
+* **gt** : greater than -comparison
+* **ge** : greater than or equal -comparison
+* **lt** : less than -comparison
+* **le** : less than or equal -comparison
+* **eq** : equality check
+* **float** : converts int to float
 
 ## stdmath library
 There's also standard library **stdmath** which supports wider range of mathematical
