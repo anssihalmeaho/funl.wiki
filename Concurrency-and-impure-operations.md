@@ -122,7 +122,14 @@ And running it results:
     'sum is 34'
 
 ## Receiving from channels with select
-...example...
+With _select_ -operator fiber can wait values from several channels at the same time.
+
+In this example there's responder -fiber which responds once and not after that.
+Main fiber makes request twice to responder. Request is made by sending request to
+channel and setting timer and waiting answer from responder of timer in _select_.
+So first time respond comes but second time timer expires (which sends value to timer
+channel).
+ 
 
 ## Catching runtime errors
 Runtime error in main program (fiber) causes whole program to exit. Runtime error
