@@ -189,9 +189,9 @@ Only procedures are allowed to use _try_ -operator (not functions).
 FunL's _try_ -operator is similar to exception concept used in some languages in sense
 that control flow in runtime error situation comes back to _try_ call.
 
-Example: Main program/fiber catches runtime error
+Example: Main program/fiber catches runtime error:
 
-    error-happens= proc()
+    error-happens = proc()
       this-symbol-is-not-found # makes runtime error
     end
     
@@ -201,4 +201,25 @@ Example: Main program/fiber catches runtime error
     end
     
     -> 'this value is returned in case of RTE'
+
+Example: spawn fiber which makes runtime error which is catched with _try_: 
+
+    error-happens = proc()
+      this-symbol-is-not-found # makes runtime error
+    end
+    
+    main = proc()
+      retvalue = spawn(try(
+        call(error-happens)
+        print('runtime error catched')
+      ))
+    
+      import stdtime
+      _ = call(stdtime.sleep 1)  # wait a bit for other fiber to print
+      retvalue
+    end
+    
+    ->
+    runtime error catched
+    true
 
