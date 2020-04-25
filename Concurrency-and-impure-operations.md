@@ -78,6 +78,13 @@ And run it:
     ping: received: 6
     true
 
+### Worker fibers partition
+Three worker fibers are created so that each is given number for which it needs
+to calculate so-called triangular number (1+2+3+4+...+N) and write result to result channel.
+Main program/fiber is receiving results of workers from one channel and sums those and when
+all result are received sum of all is returned.
+
+
 
 ## Receiving from channels with select
 ...example...
