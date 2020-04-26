@@ -54,6 +54,10 @@ from directory which is **FUNLPATH** content and from all its subdirectories.
     export FUNLPATH="C:\Users\any_dir\some_path"
 
 ## Module cache
+After modules are read and loaded interpreter puts those to
+module cache which global storage of modules. Whenever module
+is found from module cache it's used from there and not searched/read
+from file anymore. Module cache is common for all fibers in interpreter.
 
 ## Importing with imp -operator
 
