@@ -1,0 +1,59 @@
+# Importing modules
+Import brings other namespace visible to current namespace so
+that its symbols can be referred via dot-notation.
+
+Values represented by module symbols are like values in current
+namespace. Function/procedure implementation in module see namespace
+in which that modules namespace is root of the scope.
+
+## Loading module implementation
+Module implementation is searched in following ways (in that order):
+
+1. See if its standard library module (those are built-in)
+2. From module cache. If it's there just return it from there.
+3. Search file named "(module-name).fnl" in current working directory and all its subdirectories
+4. Search file named "(module-name).fnl" in directory read from **FUNLPATH** environment variable and all its subdirectories (if **FUNLPATH** is set)
+5. Search file named "(module-name).so" in current working directory and all its subdirectories
+6. Search file named "(module-name).so" in directory read from **FUNLPATH** environment variable and all its subdirectories (if **FUNLPATH** is set)
+
+By default module name is source file name with "_.fnl_" (or "_.so_") file extension.
+
+Module can be implemented as Go plugin library (supported in FreeBSD/Linux/Mac, not in Windows) so that
+module implementation is shared object library (_.so_). Steps 5 and 6 are made to find such libraries.
+
+If module is implemented in FunL source file (_.fnl_) following steps are executed:
+1. source file content is read
+2. content is tokenized and parsed
+3. module top level let-definitions are evaluated and imports are done
+4. namespace (root level frame) is put to module cache
+5. module is added to callers scope
+
+If module is implemented as shared object library (_.so_) following steps are done:
+1. library is loaded
+2. root level frame is created
+3. setup of module is done by calling "Setup" Go function in library which makes initializations (adds symbols to root level frame)
+4. namespace (root level frame) is put to module cache
+5. module is added to callers scope
+
+## FUNLPATH environment variable
+If **FUNLPATH** environment variable is set it's used so that module implementation (file) is searched
+from directory which is **FUNLPATH** content and from all its subdirectories.
+**FUNLPATH** accepts directory path in Windows format and in Unix/Linux format.
+
+**Example**: setting FUNLPATH in Linux:
+
+    export FUNLPATH=/mnt/any_dir/some_path/
+    export FUNLPATH=/mnt/any_dir/some_path
+
+**Example**: setting FUNLPATH in Windows:
+
+    set FUNLPATH=C:\Users\any_dir\some_path
+
+**Example**: setting FUNLPATH in Cygwin:
+
+    export FUNLPATH="C:\Users\any_dir\some_path"
+
+## Module cache
+
+## Importing with imp -operator
+
