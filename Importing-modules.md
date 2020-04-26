@@ -60,4 +60,28 @@ is found from module cache it's used from there and not searched/read
 from file anymore. Module cache is common for all fibers in interpreter.
 
 ## Importing with imp -operator
+There's alternative way to import modules by using **imp** -operator.
+It returns module as map value where symbol names are keys (string type)
+and values related to symbols are values in map.
+So module can be handled this way as a value.
+
+Example: module implementation
+
+    ns some_module
+    
+    some-func = func()
+      'some function called'
+    end
+    
+    endns
+
+Example: use REPL to demonstrate getting module (_some_module_) to map _m_ and call modules function _some-func_:
+
+    Welcome to FunL REPL (interactive command shell)
+    funl> 
+    funl> let(m imp(some_module))
+    map('some-func' : func-value: file: /Users/anydir/some_path/some_module.fnl line: 4 pos: 17)
+    funl> 
+    funl> call(get(m 'some-func'))
+    some function called
 
