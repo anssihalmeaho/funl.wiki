@@ -10,7 +10,7 @@ in which that modules namespace is root of the scope.
 Module implementation is searched in following ways (in that order):
 
 1. See if its standard library module (those are built-in)
-2. From module cache. If it's there just return it from there.
+2. From module cache (if it's there it's just returned from there)
 3. Search file named "(module-name).fnl" in current working directory and all its subdirectories
 4. Search file named "(module-name).fnl" in directory read from **FUNLPATH** environment variable and all its subdirectories (if **FUNLPATH** is set)
 5. Search file named "(module-name).so" in current working directory and all its subdirectories
