@@ -1,5 +1,5 @@
 # List
-List is container of values in which order of items in maintained. List items can be values of any type.
+List is container of values in which order of items is maintained. List items can be values of any type.
 One list value may contain different types of values, for example:
 
     ./funla -eval "list('some text' 100 0.5 chan() list(1 2) map(1 2) proc() 'ok' end)"
