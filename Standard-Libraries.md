@@ -8,4 +8,9 @@ FunL has standard libraries built-in to interpreter.
 * [stdos](https://github.com/anssihalmeaho/funl/wiki/stdos)
 * [stdtime](https://github.com/anssihalmeaho/funl/wiki/stdtime)
 
+Standard libraries are taken into use by importing those:
+
+Example:
+
+    import stdio
 
