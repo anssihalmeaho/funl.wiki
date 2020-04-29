@@ -7,7 +7,7 @@ Mapping values between JSON and FunL values is following:
 
 JSON | FunL value
 ---- | ----------
-Number | int / float
+Number | float
 String | string
 Boolean (true/false) | bool (true/false)
 Array | list
