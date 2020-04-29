@@ -59,4 +59,56 @@ Example:
 
 
 ### get-default-logger
+Creates logger which is wrppaer for Go's standard library logger.
+Options can be given in map as argument (optional).
+Logger writes to standard error.
+
+type: procedure
+
+Logger options (map keys):
+
+Key | Meaning
+--- | -------
+'prefix' | prefix string for each log writing (defualt is none)
+'separator' | fiels separator (':' is default)
+'date' | if true date is written (default is false)
+'time' | if true time is written (default is false)
+'microseconds' | if true microseconds is written (default is false)
+'UTC' | if true date and time is written in UTC format (default is false)
+
+Format:
+
+    call(stdlog.get-default-logger) -> <logger-external-procedure>
+    call(stdlog.get-logger <map-options>) -> <logger-external-procedure>
+
+Return value: external procedure (used for log writing)
+
+logger-procedure format (for writing log):
+
+    call(<logger-procedure> <arg-1> <arg-2> ...) -> true
+
+Example: No options map given
+
+    log = call(stdlog.get-default-logger)
+    _ = call(log 'something happened' 10 20)
+    
+    ->
+    :'something happened':10:20
+
+Example: Options map given
+
+    options = map(
+      'prefix'       'MYLOG: '
+      'separator'    ' | '
+      'date'         true
+      'time'         true
+      'microseconds' true
+      'UTC'          true
+    )
+    log = call(stdlog.get-default-logger options)
+    _ = call(log 'something happened' 10 20)
+    
+    ->
+    MYLOG: 2020/04/29 17:09:45.146485  | 'something happened' | 10 | 20
+
 
