@@ -7,6 +7,7 @@ FunL has standard libraries built-in to interpreter.
 * [stdjson](https://github.com/anssihalmeaho/funl/wiki/stdjson)
 * [stdos](https://github.com/anssihalmeaho/funl/wiki/stdos)
 * [stdtime](https://github.com/anssihalmeaho/funl/wiki/stdtime)
+* [stdlog](https://github.com/anssihalmeaho/funl/wiki/stdlog)
 
 Standard libraries are taken into use by importing those:
 
