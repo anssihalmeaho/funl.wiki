@@ -6,7 +6,7 @@ Operating system related services.
 Can be use in two way:
 
 1. get all environment variables (no argument given)
-2. get environment value corresponding name given as argument (string)
+2. get environment variable value corresponding name given as argument (string)
 
 type: procedure
 
