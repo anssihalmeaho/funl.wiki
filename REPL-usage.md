@@ -30,7 +30,8 @@ There's help:
     funl>
 
 ## Let definition in REPL
-Using ```<symbol> = <expression>``` syntax cannot be used in REPL directly.
+Using ```<symbol> = <expression>``` syntax cannot be used in REPL directly
+(as it's not expression).
 
 Instead **let** -operator should be used for this purpose.
 
@@ -41,4 +42,28 @@ Instead **let** -operator should be used for this purpose.
     funl> len(x)
     3
     funl>
+
+## Importing modules in REPL
+Importing modules cannot be done with ```import <module>``` syntax
+(as it's not expression).
+
+Instead **imp** -operator should be used for this purpose.
+
+```
+funl> let(m imp(stdstr))
+map('is-upper' : ext-proc, 'rstrip' : ext-proc, 'lowercase' : ext-proc, 'strip' : ext-proc, 'endswith' : ext-proc, 'is-digit' : ext-proc, 'join' : ext-proc, 'is-alpha' : ext-proc, 'is-space' : ext-proc, 'is-alnum' : ext-proc, 'is-lower' : ext-proc, 'replace' : ext-proc, 'uppercase' : ext-proc, 'startswith' : ext-proc, 'lstrip' : ext-proc)
+funl>
+funl> m
+map('is-upper' : ext-proc, 'rstrip' : ext-proc, 'lowercase' : ext-proc, 'strip' : ext-proc, 'endswith' : ext-proc, 'is-digit' : ext-proc, 'join' : ext-proc, 'is-alpha' : ext-proc, 'is-space' : ext-proc, 'is-alnum' : ext-proc, 'is-lower' : ext-proc, 'replace' : ext-proc, 'uppercase' : ext-proc, 'startswith' : ext-proc, 'lstrip' : ext-proc)
+funl>
+funl> let(lowercase get(m 'lowercase'))
+ext-proc
+funl>
+funl> call(lowercase 'AB cd')
+ab cd
+funl>
+funl> keys(m)
+list('is-upper', 'rstrip', 'lowercase', 'strip', 'endswith', 'is-digit', 'join', 'is-alpha', 'is-space', 'is-alnum', 'is-lower', 'replace', 'uppercase', 'startswith', 'lstrip')
+funl>
+```
 
