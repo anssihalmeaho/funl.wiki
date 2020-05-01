@@ -3,7 +3,13 @@
 External modules are modules implemented with Go language
 (those modules can be accessed from FunL code as any modules).
 
-## Opaque Values
+There are following ways to implement Go extension modules:
+
+1. Extensions as Go plugins (_preferred, but does not work in Windows_)
+2. Defining additional Go modules by using FunL as embedded language
+3. Modifying _funl_ repository by adding Go extensions to _std_ -package
+
+#### Opaque Values
 Sometimes external code (Go) needs to use datastructures of its
 own so that its details shouldn not be visible to FunL code.
 For such cases external modules may use [Opaque Type](https://github.com/anssihalmeaho/funl/wiki/Opaque-Value)
