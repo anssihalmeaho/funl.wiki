@@ -67,3 +67,19 @@ list('is-upper', 'rstrip', 'lowercase', 'strip', 'endswith', 'is-digit', 'join',
 funl>
 ```
 
+## Dividing expression to several lines
+Adding "<" to end of line causes repl to gather more input before evaluation.
+
+```
+funl>
+funl> let(p <
+funl>... proc() <
+funl>... 'ok' <
+funl>... end)
+func-value: file:  line: 1 pos: 11
+funl>
+funl> call(p)
+ok
+funl>
+```
+
