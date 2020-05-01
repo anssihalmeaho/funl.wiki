@@ -15,4 +15,6 @@ in Linux, FreeBSD and macOS: [Plugin Modules](https://github.com/anssihalmeaho/f
 ## Defining additional modules by using FunL as embedded
 When using FunL as [embedded](https://github.com/anssihalmeaho/funl/wiki/Using-FunL-as-embedded-language) to Go application it's possible to define own built-in modules.
 
+## Extending built-in modules with own ones
+
 
