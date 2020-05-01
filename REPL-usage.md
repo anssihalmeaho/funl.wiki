@@ -29,4 +29,16 @@ There's help:
     
     funl>
 
+## Let definition in REPL
+Using ```<symbol> = <expression>``` syntax cannot be used in REPL directly.
+
+Instead **let** -operator should be used for this purpose.
+
+    funl> let(x list(1 2 3))
+    list(1, 2, 3)
+    funl> x
+    list(1, 2, 3)
+    funl> len(x)
+    3
+    funl>
 
