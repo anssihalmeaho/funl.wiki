@@ -17,7 +17,7 @@ If just normal standard libraries are used **std.InitSTD** can be given.
 **Note.** application can add own external module implementations as built-in libraries by defining own
 **initSTD** function which is given to **funl.FunlMainWithArgs**.
 
-Example: application using FunL in embedded way:
+Example: application using FunL in embedded way (_embedded_appl.go_):
 
 ```go
 package main
@@ -44,5 +44,6 @@ func main() {
 
 Running example application prints:
 
-    Result is list(1, 2, 3)
+    go run embedded_appl.go
+    -> Result is list(1, 2, 3)
 
