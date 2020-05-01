@@ -111,6 +111,9 @@ opaque value | transparent value which implementation is visible in external pro
 ## Functions and Procedures
 [Function and Procedure values](https://github.com/anssihalmeaho/funl/wiki/Functions-and--Procedures)
 
+## Opaque values
+[Opaque Type](https://github.com/anssihalmeaho/funl/wiki/Opaque-Value)
+
 # Operators
 Operator call takes zero or more arguments (expressions). Argument expressions
 may or may not be evaluated by operator.
