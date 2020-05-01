@@ -11,3 +11,8 @@ For such cases external modules may use [Opaque Type](https://github.com/anssiha
 ## Plugin modules
 External modules can be implemented as dynamically loadable libraries
 in Linux, FreeBSD and macOS: [Plugin Modules](https://github.com/anssihalmeaho/funl/wiki/plugin-modules)
+
+## Defining additional modules by using FunL as embedded
+When using FunL as [embedded](https://github.com/anssihalmeaho/funl/wiki/Using-FunL-as-embedded-language) to Go application it's possible to define own built-in modules.
+
+
