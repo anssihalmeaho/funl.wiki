@@ -23,7 +23,7 @@ Following operators are useful for int- and float-values:
 * **float** : converts int to float
 
 ## stdmath library
-There's also standard library **stdmath** which supports wider range of mathematical
+There's also standard library **[stdmath](https://github.com/anssihalmeaho/funl/wiki/stdmath)** which supports wider range of mathematical
 operations for float values.
 
     import stdmath 
