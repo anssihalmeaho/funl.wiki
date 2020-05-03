@@ -36,7 +36,7 @@ Following operators are useful for string manipulation:
 * **ind** : give character in location defined by index (character is string of length 1)
 
 ## stdstr for more string related operations
-Standard library **stdstr** contains additional services for string handling.
+Standard library **[stdstr](https://github.com/anssihalmeaho/funl/wiki/stdstr)** contains additional services for string handling.
 
 Example:
 
