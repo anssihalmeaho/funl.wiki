@@ -10,6 +10,7 @@ FunL has standard libraries built-in to interpreter.
 * [stdlog](https://github.com/anssihalmeaho/funl/wiki/stdlog)
 * [stdstr](https://github.com/anssihalmeaho/funl/wiki/stdstr)
 * [stdfiles](https://github.com/anssihalmeaho/funl/wiki/stdfiles)
+* [stdmath](https://github.com/anssihalmeaho/funl/wiki/stdmath)
 
 Standard libraries are taken into use by importing those:
 
