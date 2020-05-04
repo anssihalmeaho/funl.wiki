@@ -23,6 +23,10 @@ For map selection function is type of:
 
     func(<key> <value>) -> bool (if true key-value is selected)
 
+Format:
+
+    call(stdfu.filter <list/map> <func>) -> <list/map>
+
 Example: filtering list
 
 ```
@@ -45,26 +49,326 @@ call(stdfu.filter data func(key value) eq(key value) end)
 
 
 ### foreach
+Goes through all items in list (1st argument) and calls function (given as 2nd argument)
+to which item and cumulative value is given as arguments, function returns next cumulative
+value. Return value is cumulative value after all items are iterated.
+Initial cumulative value is given as 3rd argument.
+
+type: function
+
+Arguments are:
+
+1. list which is iterated through
+2. function to calculate cumulative value
+3. initial cumulative value
+
+Format of function to calculate cumulative value:
+
+    func(<item> <previous-cumulative-value>) -> <next-cumulative-value>
+
+Format:
+
+    call(stdfu.foreach <list> <func> <init-cumulative-value>) -> <value>
+
+Example: Counting sum of all integers in list:
+
+```
+data = list(1 3 10 5 1)
+# counting sum of integers in list
+call(stdfu.foreach data func(item cumulative) plus(item cumulative) end 0)
+
+-> 20
+```
 
 ### generate
+Generates list of values in integer range (start = 1st argument, end = 2nd argument)
+by calling function (given as 3rd argument) with each integer value in range,
+returned value of function is assigned to list to corresponding index.
+
+type: function
+
+Arguments are:
+
+1. range start value (int)
+2. range end value (int)
+3. function to generate new item based on integer value
+
+Format of function (3rd argument):
+
+    func(<int-value>) -> <value>
+
+Format:
+
+    call(stdfu.generate <start-int> <end-int> <func>) -> <list>
+
+Example: Generating list in range [5, 10] -> multiply index value with 2:
+
+```
+call(stdfu.generate 5 10 func(item) mul(2 item) end)
+
+-> list(10, 12, 14, 16, 18, 20)
+```
 
 ### apply
+Maps list of items to new list by applying function (given as 2nd argument) to
+each item in list. Return value is new list.
+
+type: function
+
+Arguments are:
+
+1. list of items for which function is applied
+2. function which is applied
+
+Format of function (2nd argument):
+
+    func(<value>) -> <value>
+
+Format:
+
+    call(stdfu.apply <list> <func>) -> <list>
+
+```
+data = list(1 3 10 5 1)
+# making new list in which each item is summed with value 100
+call(stdfu.apply data func(item) plus(item 100) end)
+
+-> list(101, 103, 110, 105, 101)
+```
 
 ### zip
+Given two lists as arguments creates map so that items in first list
+are keys and items in second list are corresponding values.
+
+type: function
+
+Arguments are:
+
+1. list of items for map keys
+2. list of items for map values
+
+Length of lists need to be same.
+
+Format:
+
+    call(stdfu.zip <list> <func>) -> <list>
+
+Example:
+
+```
+call(stdfu.zip list(1 2 3) list('a' 'b' 'c'))
+
+-> map(3 : 'c', 2 : 'b', 1 : 'a')
+```
 
 ### max
+Iterates through list (given as 1st argument) to find maximum value in list. 
+Meaning of maximum is defined by function given as 2nd argument.
+
+type: function
+
+Arguments are:
+
+1. list of items from which maximum is found
+2. function which selects one of two given arguments
+
+Format of function (2nd argument):
+
+    func(<one-value> <other-value>) -> <chosen-value>
+
+Format:
+
+    call(stdfu.zip <list> <func>) -> <list>
+
+Example:
+
+```
+data = list(1 2 4 2 3)
+call(stdfu.max data func(x y) if(gt(x y) x y) end)
+
+-> 4
+```
 
 ### merge
+Merges several maps to one map.
+
+type: function
+
+There's two way to use that:
+
+1. provide conflict-handler function as 1st argument
+2. not to provide conflict handler -> default handler is used
+
+Conflict handler is called if there's same key many times.
+
+Conflict handler format is:
+
+    func(<key> <value-1> <value-2>) -> list(<bool> <chosen value>)
+
+If handler returns list(true chosen-value) then chosen-value is 
+value to be used in map for that key.
+Default conflict handler just chooses one key-value.
+
+Format:
+
+    call(stdfu.merge <map> <map> <map> ...) -> <map>
+    call(stdfu.merge <conflict-handler-func> <map> <map> <map> ...) -> <map>
+
+Example 1: Without conflict handler
+
+```
+call(stdfu.merge map(1 2 3 4) map(5 6 7 8) map('a' 'b' 1 3))
+
+-> map(5 : 6, 7 : 8, 'a' : 'b', 3 : 4, 1 : 3)
+```
+
+Example 2: With conflict handler
+
+```
+conflict-handler = func(key val1 val2) list(true val2) end
+call(stdfu.merge conflict-handler map(1 2 3 4) map(5 6 7 8) map('a' 'b' 1 3))
+
+-> map(5 : 6, 7 : 8, 'a' : 'b', 3 : 4, 1 : 2)
+```
 
 ### group-by
+Creates map by applying grouping function (given as 2nd argument) to map
+key-values or list items (map/list given as 1st argument).
+
+type: function
+
+Arguments are:
+
+1. list or map which is to be grouped
+2. grouping function
+
+Grouping funtion for list is in format:
+
+    func(<item>) -> list(<key> <value>)
+
+Grouping funtion for map is in format:
+
+    func(<item>) -> list(<key> <value>)
+
+Format:
+
+    call(stdfu.group-by <map/list> <grouper-func>) -> <map>
+
+Example: grouping list based on type of each item
+
+```
+call(stdfu.group-by list(1 'text' 0.5 0.25 list() 10) func(item) list(type(item) item) end)
+
+-> map('list' : list(list()), 'int' : list(1, 10), 'string' : list('text'), 'float' : list(0.5, 0.25))
+```
+
+Example: grouping map so that values are keys in new map
+
+```
+call(stdfu.group-by map('key-1' 'val-1' 'key-2' 'val-1' 'key-3' 'val-2') func(key value) list(value key) end)
+
+-> map('val-1' : list('key-2', 'key-1'), 'val-2' : list('key-3'))
+```
 
 ### chain
+Applies list of functions to input data so that output of function is input of next function
+(1st argument is input value and 2nd argument is list of functions).
+
+type: function
+
+Format:
+
+    call(stdfu.chain <input-value> <list-of-functions>) -> <result-value>
+
+Example:
+
+```
+func-chain = list(
+    func(value) str(value) end
+    func(value) plus('<' value '>') end
+    func(value) map('len' len(value) 'value' value) end
+)
+call(stdfu.chain 100 func-chain)
+
+-> map('len' : 5, 'value' : '<100>')
+```
 
 ### pipe
+Creates composite function of functions in list (given as argument).
+
+type: function
+
+Format:
+
+    call(stdfu.pipe <function-list>) -> <function>
+
+Example:
+
+```
+func-chain = list(
+    func(value) str(value) end
+    func(value) plus('<' value '>') end
+    func(value) map('len' len(value) 'value' value) end
+)
+composite-func = call(stdfu.pipe func-chain)
+call(composite-func 100)
+
+-> map('len' : 5, 'value' : '<100>')
+```
 
 ### proc-pipe
+Is similar to **stdfu.pipe** with difference that it returns procedure
+instead of function.
+
+Format:
+
+    call(stdfu.proc-pipe <function-list>) -> <procedure>
 
 ### applies-for-any
+Returns whether condition (function given as 2nd argument) applies for
+any item in list (given as 1st argument).
+
+type: function
+
+Condition function format is:
+
+    func(<item>) -> bool (true if conditon applies, false otherwise)
+
+Format:
+
+    call(stdfu.applies-for-any <list> <condition-func>) -> bool
+
+Example:
+
+```
+data = list('some' 'text' 10 'more')
+# check if any of items in list is string
+call(stdfu.applies-for-any data func(item) eq(type(item) 'string') end)
+
+-> true
+```
 
 ### applies-for-all
+Returns whether condition (function given as 2nd argument) applies for
+all items in list (given as 1st argument).
+
+type: function
+
+Condition function format is:
+
+    func(<item>) -> bool (true if conditon applies, false otherwise)
+
+Format:
+
+    call(stdfu.applies-for-all <list> <condition-func>) -> bool
+
+Example:
+
+```
+data = list('some' 'text' 10 'more')
+# check if all items in list are strings
+call(stdfu.applies-for-all data func(item) eq(type(item) 'string') end)
+
+-> false
+```
 
