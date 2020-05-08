@@ -4,6 +4,7 @@ FunL has standard libraries built-in to interpreter.
 
 * [stdio](https://github.com/anssihalmeaho/funl/wiki/stdio)
 * [stdbytes](https://github.com/anssihalmeaho/funl/wiki/stdbytes)
+* [stdhttp](https://github.com/anssihalmeaho/funl/wiki/stdhttp)
 * [stdjson](https://github.com/anssihalmeaho/funl/wiki/stdjson)
 * [stdos](https://github.com/anssihalmeaho/funl/wiki/stdos)
 * [stdtime](https://github.com/anssihalmeaho/funl/wiki/stdtime)
