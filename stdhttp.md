@@ -34,6 +34,7 @@ Response key | Meaning
 'status-code' | HTTP status code (int)
 'body' | response body (_opaque:bytearray_)
 
+
 ### do-with
 Makes HTTP request from client to server with extra information for connection.
 It works otherwise just like **stdhttp.do** but 1st argument is map containing
@@ -58,11 +59,12 @@ Key | Meaning
 
 Format:
 
-    call(stdhttp.do <extra-map> <method-string> <URL-string> <header-map> <body-bytearray>) -> <response-map> or <error-string>
+    call(stdhttp.do-with <extra-map> <method-string> <URL-string> <header-map> <body-bytearray>) -> <response-map> or <error-string>
     
-    call(stdhttp.do <extra-map> <method-string> <URL-string> <header-map>) -> <response-map> or <error-string>
+    call(stdhttp.do-with <extra-map> <method-string> <URL-string> <header-map>) -> <response-map> or <error-string>
 
 Return value: response (map) or in case of failure error description (string)
+
 
 ## Server Opaque Types
 
@@ -73,8 +75,10 @@ which are registered to it.
 ### Opaque Type: http-response-writer
 HTTP request handler procedure uses response writer when writing response.
 
+
 ## Server procedures
 Procedures for HTTP server to use.
+
 
 ### mux
 Returns new opaque:mux instance.
@@ -86,6 +90,7 @@ Format:
     call(stdhttp.mux) -> <opaque:http-mux>
 
 Return value: opaque:http-mux
+
 
 ### shutdown
 Gracefully shuts down the server/mux without interrupting any active connections.
@@ -102,6 +107,7 @@ Return value is:
 
 * '' if shutdown succeeded
 * in case of some failure description of error
+
 
 ### reg-handler
 Registers HTTP handler to mux (_opaque:http-mux_) (1st argument).
@@ -137,6 +143,7 @@ Example:
 
     call(stdhttp.reg-handler mux '\todo\items' handler)
 
+
 ### listen-and-serve
 Listens TCP connection on address given as 2nd argument. Blocks until
 listening is stopped because of error or shutdown. Mux is given as
@@ -158,6 +165,7 @@ Return value is:
 Example:
 
     call(stdhttp.listen-and-serve mux ':8003')
+
 
 ### listen-and-serve-tls
 Listens incoming TLS connections. Similar to **stdhttp.listen-and-serve**.
@@ -191,6 +199,7 @@ Examples:
     call(stdhttp.listen-and-serve-tls mux 'cert.pem' 'key.pem' ':8003')
     call(stdhttp.listen-and-serve-tls mux 'cert.pem' 'key.pem')
 
+
 ### write-response
 Writes/sends HTTP response.
 
@@ -212,6 +221,7 @@ Return value is:
 
 * '' if there are no error
 * in case of some failure description of error
+
 
 ### set-response-header
 Writes header to HTTP response. Header key-values are written from map
@@ -235,6 +245,7 @@ Return value: true (bool)
 Example:
 
     call(stdhttp.set-response-header w map('Content-Type' 'application/json'))
+
 
 ### add-response-header
 Writes header to HTTP response. Header key-values are written from map
