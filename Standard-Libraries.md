@@ -16,6 +16,9 @@ FunL has standard libraries built-in to interpreter.
 There are also standard libraries which are implemented in FunL itself (those are also built-in to interpreter):
 
 * [stdfu](https://github.com/anssihalmeaho/funl/wiki/stdfu)
+* [stdfilu](https://github.com/anssihalmeaho/funl/wiki/stdfilu)
+* [stddbc](https://github.com/anssihalmeaho/funl/wiki/stddbc)
+* [stdset](https://github.com/anssihalmeaho/funl/wiki/stdset)
 
 Standard libraries are taken into use by importing those:
 
