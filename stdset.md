@@ -104,7 +104,7 @@ Format:
     call(stdset.difference <set> <set>) -> <set>
 
 ### is-subset
-Return true if first set (1st argument) is subset of second set (2nd argument),
+Return true if second set (2nd argument) is subset of first set (1st argument),
 false otherwise.
 
 type : function
