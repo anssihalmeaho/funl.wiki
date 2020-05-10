@@ -134,6 +134,7 @@ Key | Value/Meaning
 'header' | request header (map)
 'query' | query parameters (map)
 'body' | request body (_opaque:bytearray_)
+'URI' | Request-target of the Request-Line (RFC 7230, Section 3.1.1) (string)
 
 Format:
 
