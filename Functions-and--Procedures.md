@@ -222,6 +222,8 @@ main procedure remains reading from channel endlessly:
     received: 2
     ...
 
+**Note.** There are **stdfu.loop** function and **stdfu.ploop** procedure in [stdfu](https://github.com/anssihalmeaho/funl/wiki/stdfu) to wrap _while_ -operator to more compact form in some cases.
+
 ## External functions/procedures
 External functions/procedures are functions or procedures implemented with Go.
 Those may be used for performance reasons and to extend FunL code to use
