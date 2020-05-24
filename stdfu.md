@@ -372,3 +372,57 @@ call(stdfu.applies-for-all data func(item) eq(type(item) 'string') end)
 -> false
 ```
 
+### loop
+Wrapper function for using **while** -operator so that handler given as 2nd argument is
+called for each item in list given as 1st argument. Handler returns next result data.
+Return value is result of iteration.
+
+Note. this uses while -operator so tail call optimization is applied (avoiding limitless
+stack usage).
+
+type: function
+
+Arguments:
+
+1. list which is iterated
+2. handler function which is called for each item
+3. initial result value
+
+Handler function format is:
+
+    func(<item> <cumulative-result>) -> <next-cumulative-result>
+
+Arguments for handler function are:
+
+1. list item
+2. previous result value
+
+Return value of handler function is next result value.
+
+Format:
+
+    call(stdfu.loop <list> <handler-func> <initial-result>) -> <result-value>
+
+Return value: result value of iteration
+
+Example: Counting frequencies of characters in string
+
+```
+freq-of-characters-in-string = func(in-string)
+	import stdfu
+
+	char-count-mapper = func(char result)
+		found char-count = getl(result char):
+		if( found
+			put(del(result char) char plus(char-count 1))
+			put(result char 1)
+		)
+	end
+
+	call(stdfu.loop char-count-mapper split(in-string '') map())
+end
+
+call(freq-of-characters-in-string 'count characters in this')
+
+-> map('h' : 2, 't' : 3, 'r' : 2, 's' : 2, 'u' : 1, 'o' : 1, 'n' : 2, 'i' : 2, 'a' : 2, 'c' : 3, ' ' : 3, 'e' : 1)
+```
