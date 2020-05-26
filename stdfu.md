@@ -135,6 +135,14 @@ call(stdfu.apply data func(item) plus(item 100) end)
 
 -> list(101, 103, 110, 105, 101)
 ```
+### proc-apply
+Similar to **stdfu.apply** but allows handler to be procedure (or function). 
+
+type: function
+
+Format:
+
+    call(stdfu.proc-apply <list> <func-or-proc>) -> <list>
 
 ### zip
 Given two lists as arguments creates map so that items in first list
@@ -435,4 +443,41 @@ type: procedure
 Format:
 
     call(stdfu.ploop <list> <handler-func-or-proc> <initial-result>) -> <result-value>
+
+
+### pairs-to-map
+Converts list of pairs (pair = list of two items) to map.
+Each pair is added to map so that 1st item in pair is key
+and 2nd item in pair is the value. 
+List of pairs is given as argument.
+
+type: function
+
+Format:
+
+    call(stdfu.pairs-to-map <list-of-pair-lists>) -> <map>
+
+Return value: map
+
+Example: 
+
+```
+conv-to-str = func(m)
+	import stdfu
+
+	handler = func(item result)
+		key value = item:
+		new-pair = list(str(key) str(value))
+		append(result new-pair)
+	end
+
+	kv-list-1 = call(stdfu.loop handler keyvals(m) list())
+	kv-list-2 = call(stdfu.apply kv-list-1 func(item) key value = item: list(sprintf('key:%s' key) value) end)
+	call(stdfu.pairs-to-map kv-list-2)
+end
+
+call(conv-to-str map(1 10 2 20 3 30))
+
+-> map('key:3' : '30', 'key:1' : '10', 'key:2' : '20')
+```
 
