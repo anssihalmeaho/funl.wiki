@@ -381,8 +381,8 @@ call(stdfu.applies-for-all data func(item) eq(type(item) 'string') end)
 ```
 
 ### loop
-Wrapper function for using **while** -operator so that handler given as 2nd argument is
-called for each item in list given as 1st argument. Handler returns next result data.
+Wrapper function for using **while** -operator so that handler given as 1st argument is
+called for each item in list given as 2nd argument. Handler returns next result data.
 Return value is result of iteration.
 
 Note. this uses while -operator so tail call optimization is applied (avoiding limitless
@@ -392,8 +392,8 @@ type: function
 
 Arguments:
 
-1. list which is iterated
-2. handler function which is called for each item
+1. handler function which is called for each item
+2. list which is iterated
 3. initial result value
 
 Handler function format is:
@@ -409,7 +409,7 @@ Return value of handler function is next result value.
 
 Format:
 
-    call(stdfu.loop <list> <handler-func> <initial-result>) -> <result-value>
+    call(stdfu.loop <handler-func> <list> <initial-result>) -> <result-value>
 
 Return value: result value of iteration
 
