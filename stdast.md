@@ -160,7 +160,7 @@ type: procedure
 
 ### import-ast
 Assumes AST given as argument to be module/namespace AST.
-Adds module defined by AST to import cache.
+Adds module defined by AST to module cache.
 
 type: procedure
 
@@ -179,7 +179,7 @@ Returned list contains
 Some examples.
 
 ### Using parse-ns-to-ast and import-ast
-Defining module as string and adding it to import cache and using it after that:
+Defining module as string and adding it to module cache and using it after that:
 
 ```
 demo-ns = proc()
