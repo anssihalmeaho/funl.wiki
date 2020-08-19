@@ -481,3 +481,81 @@ call(conv-to-str map(1 10 2 20 3 30))
 -> map('key:3' : '30', 'key:1' : '10', 'key:2' : '20')
 ```
 
+### pre-decorate
+Returns decorated function which calls pre-decorator function (1st argument) before calling actual 
+target function (2nd argument).
+Pre-decorator function returns list of arguments which are delivered to target function.
+
+type: function
+
+Format:
+
+    call(stdfu.pre-decorate <pre-decorator-func> <target-func>) -> <decorated-func>
+
+Return value: function
+
+### post-decorate
+Returns decorated function which calls post-decorator function (2nd argument) after calling actual 
+target function (1st argument).
+Post-decorator function receives as arguments:
+
+1. First argument is return value from target-function
+2. Following arguments are arguments which were delivered to target function
+
+type: function
+
+Format:
+
+    call(stdfu.post-decorate <target-func> <post-decorator-func>) -> <decorated-func>
+
+Return value: function
+
+Example: 
+
+```
+ns main
+
+target-function = func(p1 p2)
+	_ = print('here in target function')
+	plus(p1 p2)
+end
+
+change-args-to-string = func(a b)
+	_ = print('before calling target function, arguments:' a ', ' b)
+	list(str(a) str(b))
+end
+
+change-return-value-to-int = func()
+	retval = head(argslist())
+	args = rest(argslist())
+	_ = print('post decorator: target function returned return value: ' retval ', type: ' type(retval))
+	_ = print('post decorator: arguments are:' args)
+	conv(retval 'int')
+end
+
+main = proc()
+	import stdfu
+	
+	new-function-1 = call(stdfu.pre-decorate change-args-to-string target-function)
+	new-function-2 = call(stdfu.post-decorate new-function-1 change-return-value-to-int)
+	
+	retv = call(new-function-2 10 20)
+	list(retv type(retv))
+end
+
+endns
+
+->
+before calling target function, arguments:10, 20
+here in target function
+post decorator: target function returned return value: 1020, type: string
+post decorator: arguments are:list(10, 20)
+list(1020, 'int')
+```
+
+### p-pre-decorate
+Same as **pre-decorate** but allows procedure being decorated also.
+
+### p-post-decorate
+Same as **post-decorate** but allows procedure being decorated also.
+
