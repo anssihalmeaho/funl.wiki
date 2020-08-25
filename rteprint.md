@@ -1,9 +1,17 @@
+# Runtime error printings for debugging
 
-# Runtime error printout
+## Go level call stack backtrace printing
+
+### FUNLGOBACKTRACE environment variable
+If environment variable **FUNLGOBACKTRACE** is set (to any value) FunL interpreter
+prints Go language level call stack backtrace in case Go level panic is catched at main
+level (FunL runtime errors which are not catched with _try_ and Go level errors).
+
+## Runtime error printout
 With ```-rteprint``` option FunL interpreter prints runtime error
 printout if runtime error occurs (even if it's catched with **try**).
 
-## RTE printout structure
+### RTE printout structure
 RTE printout prints current scope in which RTE happened.
 
 **Note**. scope is not "call stack" so it doesn't show all
@@ -19,7 +27,7 @@ Each frame contains:
 * **args**: arguments of function/procedure call
 * **symbol values**: let-definitions in frame and call arguments mapped to symbols
 
-## Example : basic case
+### Example : basic case
 
 ```
 ns main
@@ -65,7 +73,7 @@ It has symbols (see **symbol values**):
 Function/procedure is identified by File/Line/Pos defined in frame item, those define where
 related function/procedure definition starts.
 
-## Example of showing lexical scope
+### Example of showing lexical scope
 
 ```
 ns main
@@ -109,7 +117,7 @@ Runtime error:  Invalid type for mul
 Here it can be seen that eventhough call stack is _main_ -> anonymous func returned from get-bad-proc -> _bad-code_
 RTE printout shows scope seen from _bad-code_ (where runtime error happened).
 
-## Example of RTE happening in module
+### Example of RTE happening in module
 
 ```
 ns main
