@@ -941,17 +941,36 @@ Usage:
 
 ## send
   Evaluates and sends value (given as 2nd argument) to channel
-  (given as 1st argument). Blocks execution until receiving
-  fiber reads channel.
+  (given as 1st argument).
 
-  Requires 2 arguments.
-  Return value is always true (boolean).
+  By default blocks execution until receiving
+  fiber reads channel, however it can be defined with optional 3rd argument
+  that execution does not block to writing to channel (so that if channel is
+  full current fiber does not block to wait other fibers to read from it).
+
+  Requires 2 or 3 arguments.
+  Optional 3rd argument is map (options map) which can have following name-values:
+  - 'wait' : bool value:
+      - true -> block to wait if channel is full
+      - false -> returns if channel is full (no waiting)
+
+      Default is true (blocks to writing to channel)
+
+  Return value is true if value was written to channel, false if value was not
+  written to channel.
 
 Note. send is not allowed to be called from function (only from procedure).
+
+Examples:
+
+    ch = chan(100)
+    was-added = send(ch 'some value')
+    was-added = send(ch 'some value' map('wait' false))
 
 Usage: 
 
     send(<channel-expr> <expr>)
+    send(<channel-expr> <expr> <options-map>)
 
 ## slice
   Returns "slice" (sub-list/sub-string) of list/string (1st argument)
