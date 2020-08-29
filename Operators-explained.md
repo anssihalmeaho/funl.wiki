@@ -863,6 +863,40 @@ Usage:
 
     recv(<channel-expr>)
 
+## recwith
+  Receives value from channel (given as 1st argument).
+
+  Requires 2 argument, 1st argument is assumed to be channel.
+  Second argument is map (options map) which can have following name-values:
+  - 'wait' : bool value:
+      - true -> block to wait if channel is empty
+      - false -> returns if channel is empty (no waiting)
+      Default is true (blocks to receiving from channel)
+  - 'limit-sec' : int-value, number of seconds to wait in channel
+                  (returns after time limit if no items received from channel)
+  - 'limit-nanosec' : int-value, number of nanoseconds to wait in channel
+                  (returns after time limit if no items received from channel)
+  Default is that there is no time limit (waits forever).
+
+  Return value is list of two items.
+
+  List returned has following items:
+  1) First item (bool) is true if value was received from channel.
+     If no value was received then it's false.
+  2) Second item is value received from channel ('' if value not received)
+
+Note. recwith is not allowed to be called from function (only from procedure).
+
+Example:
+
+    ch = chan()
+    value-received, value = recwith(ch map('wait' false)):
+
+Usage:
+
+    recwith(<channel-expr> <options-map>)
+
+
 ## rest
   Returns rest of the list given as argument, excluding 1st item
   (head) of list.
@@ -925,6 +959,8 @@ Usage:
      in lists
   Number of arguments must not be zero and must be even number.
   Return value is value returned from handler.
+
+  Handler takes one argument which is value received from channel.
 
 Note. select is not allowed to be called from function (only procedure allowed),
       otherwise runtime error is generated.
