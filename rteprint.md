@@ -1,58 +1,3 @@
-# Go level call stack backtrace printing
-
-### FUNLGOBACKTRACE environment variable
-If environment variable **FUNLGOBACKTRACE** is set (to any value) FunL interpreter
-prints Go language level call stack backtrace in case Go level panic is catched at main
-level (runtime errors which are not catched with _try_).
-
-### Example of Go level backtrace print
-```
-export FUNLGOBACKTRACE=1
-
-ns main
-
-f = func()
-	div(10 0)
-end
-
-main = proc()
-	call(f)
-end
-
-endns
-
-Runtime error:  division by zero
-goroutine 1 [running]:
-runtime/debug.Stack(0x21, 0x0, 0x0)
-        runtime/debug/stack.go:24 +0xa4
-runtime/debug.PrintStack()
-        runtime/debug/stack.go:16 +0x29
-main.main.func1(0x1)
-        github.com/anssihalmeaho/funl/main.go:37 +0xc4
-panic(0x7bcd80, 0xc0001e3c30)
-        runtime/panic.go:967 +0x16b
-github.com/anssihalmeaho/funl/funl.runTimeError2(0xc00003eaa0, 0x826a2e, 0x10, 0x0, 0x0, 0x0)
-        github.com/anssihalmeaho/funl/funl/evaluator.go:125 +0x802
-github.com/anssihalmeaho/funl/funl.handleDivOP(0xc00003eaa0, 0xc0001e3c20, 0x2, 0x2, 0x2, 0xc0001e3c20, 0x1)
-        github.com/anssihalmeaho/funl/funl/operimpl.go:1681 +0x323
-github.com/anssihalmeaho/funl/funl.EvalItemV2(0xc000056f00, 0xc00003eaa0, 0xc00007566f, 0x0, 0x1, 0xc0002193e0)
-        github.com/anssihalmeaho/funl/funl/evaluator.go:470 +0x87e
-github.com/anssihalmeaho/funl/funl.handleCallOP(0xc00003ea50, 0xc000006c90, 0x1, 0x1, 0x1, 0xc000006c90, 0x0)
-        github.com/anssihalmeaho/funl/funl/evaluator.go:399 +0x997
-github.com/anssihalmeaho/funl/funl.EvalItemV2(0xc000057020, 0xc00003ea50, 0xc0000758ef, 0x0, 0x1, 0xc0002193c0)
-        github.com/anssihalmeaho/funl/funl/evaluator.go:470 +0x87e
-github.com/anssihalmeaho/funl/funl.handleCallOP(0xc00003e1e0, 0xc000006c88, 0x1, 0x1, 0x1, 0xc000006c88, 0x0)
-        github.com/anssihalmeaho/funl/funl/evaluator.go:399 +0x997
-github.com/anssihalmeaho/funl/funl.EvalItemV2(0xc00021ac00, 0xc00003e1e0, 0xc000075b6f, 0xc0002193a0, 0x1, 0xc00002ec90)
-        github.com/anssihalmeaho/funl/funl/evaluator.go:470 +0x87e
-github.com/anssihalmeaho/funl/funl.evalMain(...)
-        github.com/anssihalmeaho/funl/funl/evaluator.go:212
-github.com/anssihalmeaho/funl/funl.FunlMainWithArgs(0xc0000400c0, 0x55, 0x0, 0x0, 0x0, 0x822eb6, 0x4, 0xc00000a0f0, 0x8, 0x84cad8, ...)
-        github.com/anssihalmeaho/funl/funl/funl.go:310 +0x753
-main.main()
-        github.com/anssihalmeaho/funl/main.go:118 +0x7ae
-```
-
 # Runtime error printout
 With ```-rteprint``` option FunL interpreter prints runtime error
 printout if runtime error occurs (even if it's catched with **try**).
@@ -205,4 +150,63 @@ Runtime error:  crashing in module: something
 Here RTE happens in procedure which is located in module.
 Module top level namespace cannot be seen here (it's just marked with "-").
 This could be developed further so that it would be shown.
+
+
+# Go level call stack backtrace printing
+
+### FUNLGOBACKTRACE environment variable
+If environment variable **FUNLGOBACKTRACE** is set (to any value) FunL interpreter
+prints Go language level call stack backtrace in case Go level panic is catched at main
+level (runtime errors which are not catched with _try_).
+
+Also if there is uncatched runtime error in fiber then Go level backtrace 
+is printed if **FUNLGOBACKTRACE** is set.
+
+### Example of Go level backtrace print
+```
+export FUNLGOBACKTRACE=1
+
+ns main
+
+f = func()
+	div(10 0)
+end
+
+main = proc()
+	call(f)
+end
+
+endns
+
+Runtime error:  division by zero
+goroutine 1 [running]:
+runtime/debug.Stack(0x21, 0x0, 0x0)
+        runtime/debug/stack.go:24 +0xa4
+runtime/debug.PrintStack()
+        runtime/debug/stack.go:16 +0x29
+main.main.func1(0x1)
+        github.com/anssihalmeaho/funl/main.go:37 +0xc4
+panic(0x7bcd80, 0xc0001e3c30)
+        runtime/panic.go:967 +0x16b
+github.com/anssihalmeaho/funl/funl.runTimeError2(0xc00003eaa0, 0x826a2e, 0x10, 0x0, 0x0, 0x0)
+        github.com/anssihalmeaho/funl/funl/evaluator.go:125 +0x802
+github.com/anssihalmeaho/funl/funl.handleDivOP(0xc00003eaa0, 0xc0001e3c20, 0x2, 0x2, 0x2, 0xc0001e3c20, 0x1)
+        github.com/anssihalmeaho/funl/funl/operimpl.go:1681 +0x323
+github.com/anssihalmeaho/funl/funl.EvalItemV2(0xc000056f00, 0xc00003eaa0, 0xc00007566f, 0x0, 0x1, 0xc0002193e0)
+        github.com/anssihalmeaho/funl/funl/evaluator.go:470 +0x87e
+github.com/anssihalmeaho/funl/funl.handleCallOP(0xc00003ea50, 0xc000006c90, 0x1, 0x1, 0x1, 0xc000006c90, 0x0)
+        github.com/anssihalmeaho/funl/funl/evaluator.go:399 +0x997
+github.com/anssihalmeaho/funl/funl.EvalItemV2(0xc000057020, 0xc00003ea50, 0xc0000758ef, 0x0, 0x1, 0xc0002193c0)
+        github.com/anssihalmeaho/funl/funl/evaluator.go:470 +0x87e
+github.com/anssihalmeaho/funl/funl.handleCallOP(0xc00003e1e0, 0xc000006c88, 0x1, 0x1, 0x1, 0xc000006c88, 0x0)
+        github.com/anssihalmeaho/funl/funl/evaluator.go:399 +0x997
+github.com/anssihalmeaho/funl/funl.EvalItemV2(0xc00021ac00, 0xc00003e1e0, 0xc000075b6f, 0xc0002193a0, 0x1, 0xc00002ec90)
+        github.com/anssihalmeaho/funl/funl/evaluator.go:470 +0x87e
+github.com/anssihalmeaho/funl/funl.evalMain(...)
+        github.com/anssihalmeaho/funl/funl/evaluator.go:212
+github.com/anssihalmeaho/funl/funl.FunlMainWithArgs(0xc0000400c0, 0x55, 0x0, 0x0, 0x0, 0x822eb6, 0x4, 0xc00000a0f0, 0x8, 0x84cad8, ...)
+        github.com/anssihalmeaho/funl/funl/funl.go:310 +0x753
+main.main()
+        github.com/anssihalmeaho/funl/main.go:118 +0x7ae
+```
 
