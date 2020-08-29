@@ -108,14 +108,20 @@ Usage:
        )
 
 ## chan
-  Creates channel value.
+  Creates channel value. 
 
-  Requires no arguments.
+  If no arguments are given then
+  channel is unbuffered (meaning send waits until there's someone
+  receiving on channel). If argument is given it's assumed to be
+  int -value which defines buffer size for channel (in which case channel
+  is buffered one, meaning that send may not block until there's reader).
+
   Return value is channel value.
 
 Usage: 
 
     chan()
+    chan(<int: buffer-size>)
 
 ## cond
   Multiway conditional expression (multiway if).
