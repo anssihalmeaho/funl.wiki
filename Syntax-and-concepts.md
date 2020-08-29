@@ -180,6 +180,7 @@ plus | Arithmetic sum or strings concatenation
 print | Prints to screen/stdout (debug purpose)
 put | Puts key-value pair to map
 recv | Receives value from channel
+recwith | Receives value from channel with options-map
 rest | Rest of the list (excluding head)
 reverse | List in reverse order
 rrest | List without its last item
