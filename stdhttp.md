@@ -142,7 +142,7 @@ Format:
 
 Example:
 
-    call(stdhttp.reg-handler mux '\todo\items' handler)
+    call(stdhttp.reg-handler mux '/todo/items' handler)
 
 
 ### listen-and-serve
