@@ -164,3 +164,13 @@ Example: FunL code using **my_ext_module**:
     got: ok
     list(true, true, false)
 
+**Note.** Go modules implementation can be very strict about module/package versions so that
+module/package versions in FunL interpreter binary (__funla__) and in plugin shared library are exactly same.
+So it may be required in building FunL interpreter (__funla__) that after cloning FunL repository from Github 
+(`git clone https://github.com/anssihalmeaho/funl.git`) all other files and folders are removed except following ones:
+
+* __main.go__
+* __Makefile__
+* __go.mod__
+
+And then build __funla__ executable by `make`.
