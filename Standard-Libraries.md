@@ -13,6 +13,7 @@ FunL has standard libraries built-in to interpreter.
 * [stdfiles](https://github.com/anssihalmeaho/funl/wiki/stdfiles)
 * [stdmath](https://github.com/anssihalmeaho/funl/wiki/stdmath)
 * [stdast](https://github.com/anssihalmeaho/funl/wiki/stdast)
+* [stdrpc](https://github.com/anssihalmeaho/funl/wiki/stdrpc)
 
 There are also standard libraries which are implemented in FunL itself (those are also built-in to interpreter):
 
