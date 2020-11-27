@@ -22,9 +22,11 @@ encoding/decoding values is automatically done.
 Couple of basic assumptions in _stdrpc_ design were:
 
 - there is no separate server process(es) needed (design target)
-- processes using _stdrpc_ are implemented with FunL language
+- processes using _stdrpc_ are implemented in FunL language **or** in Go
 
 If runtime error happens during remote procedure execution then error is returned to client.
+
+RPC servers can be implemented also with Go language, see [Example of RPC server in Go](https://github.com/anssihalmeaho/funl/wiki/rpc-in-go) 
 
 ## Types (rproxy and rserver)
 
