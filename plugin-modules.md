@@ -173,4 +173,19 @@ So it may be required in building FunL interpreter (__funla__) that after clonin
 * __Makefile__
 * __go.mod__
 
+Also rename module to some other name in **go.mod**, for example:
+
+```
+module github.com/anssihalmeaho/funl
+
+```
+
+=>
+
+```
+module funla
+
+```
+
+
 And then build __funla__ executable by `make`.
