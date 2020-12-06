@@ -436,13 +436,13 @@ call(freq-of-characters-in-string 'count characters in this')
 ```
 
 ### ploop
-Similar to **stdfu.loop** but is procedure (instead of function) and handler given as 2nd argument can be procedure.
+Similar to **stdfu.loop** but is procedure (instead of function) and handler given as 1st argument can be procedure.
 
 type: procedure
 
 Format:
 
-    call(stdfu.ploop <list> <handler-func-or-proc> <initial-result>) -> <result-value>
+    call(stdfu.ploop <handler-func-or-proc> <list> <initial-result>) -> <result-value>
 
 
 ### pairs-to-map
