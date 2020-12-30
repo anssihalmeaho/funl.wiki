@@ -70,7 +70,7 @@ Return value: list
 
 Returned list contains
 
-1. bool: true if encode succeeded, false otherwise
+1. bool: true if decode succeeded, false otherwise
 2. error description (string), '' if succeeded
 3. decoded FunL value
 
