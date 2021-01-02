@@ -5,6 +5,8 @@ over network and also deserialization back to FunL data.
 JSON encoding/decoding does the same but it has limitations with maps converted
 to JSON objects as JSON objects require keys being strings. 
 
+Also opaque:bytearray is encoded as base64 encoded string.
+
 Following types can be encode/decoded with **stdser**:
 
 * int
@@ -13,12 +15,13 @@ Following types can be encode/decoded with **stdser**:
 * string
 * list (containing items of these types)
 * map (values being one of these types)
+* opaque:bytearray
 
 Encoding and decoding utilize JSON encoding and decoding at bottom.
 On top of JSON **stdser** converts data to/from to pairs of data
 (pairs being lists of two items):
 
-1. First item : type tag (string) ('int', 'float', 'bool', 'string', 'list', 'map')
+1. First item : type tag (string) ('int', 'float', 'bool', 'string', 'list', 'map', 'bytearray')
 2. Second item : value (which in list/map case contain more these pairs)
 
 List value is presented list of pairs. 
