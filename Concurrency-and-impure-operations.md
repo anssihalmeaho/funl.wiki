@@ -180,6 +180,11 @@ And running it results:
     req-reply: timeout
     true
 
+## Thread-safe reference type
+[stdvar](https://github.com/anssihalmeaho/funl/wiki/stdvar) standard library provides **var-ref**
+type which can be updated and read by several fibers safely. It might be a bit more efficient way
+to share data between fibers compared to separate server-fiber with channels.
+
 ## Catching runtime errors
 Runtime error in main program (fiber) causes whole program to exit. Runtime error
 in some spawned fiber will cause that fiber exit. Runtime errors can be catched
