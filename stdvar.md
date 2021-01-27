@@ -30,6 +30,12 @@ previous value and assigns result value as new referenced value.
 
 Returns value to which referenced value was changed.
 
+Function given as argument is following kind:
+
+```
+func(previous-value) -> new-value
+```
+
 ```
 call(stdvar.change <opaque:var-ref> <func>) -> list(<changed-ok:bool> <error-string> <value:new>)
 ```
