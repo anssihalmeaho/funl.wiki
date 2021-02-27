@@ -47,3 +47,174 @@ Running example application prints:
     go run embedded_appl.go
     -> Result is list(1, 2, 3)
 
+
+# Embedding FunL source to Go program by using Go 1.16 file embedding
+
+AS Go 1.16 supports embedding static file inclusion to executable it's possible
+to make Go program "shell" for FunL code.
+
+Go program main just initializes modules and goes to execute FunL interpreter.
+
+Here's example of simple program storing some food items to **valuez** storage.
+There's separate FunL-module for reading storage (just demo for having FunL module there).
+
+There are two FunL source files (__example.fnl__ and __food_reader_module.fnl__) and one Go source file (__app.go__).
+
+**app.go**:
+
+```go
+package main
+
+import (
+	_ "embed"
+	"fmt"
+
+	"github.com/anssihalmeaho/funl/funl"
+	"github.com/anssihalmeaho/funl/std"
+	"github.com/anssihalmeaho/fuvaluez/fuvaluez"
+)
+
+//go:embed example.fnl
+var program string
+
+//go:embed food_reader_module.fnl
+var mymodule string
+
+func addMyOwnModule() (err error) {
+	return funl.AddFunModToNamespace("food_reader_module", []byte(mymodule))
+}
+
+func init() {
+	funl.AddExtensionInitializer(initMyExt)
+	funl.AddExtensionInitializer(addMyOwnModule)
+}
+
+func convGetter(inGetter func(string) fuvaluez.FZProc) func(string) std.StdFuncType {
+	return func(name string) std.StdFuncType {
+		return std.StdFuncType(inGetter(name))
+	}
+}
+
+func initMyExt() (err error) {
+	stdModuleName := "valuez"
+	topFrame := &funl.Frame{
+		Syms:     funl.NewSymt(),
+		OtherNS:  make(map[funl.SymID]funl.ImportInfo),
+		Imported: make(map[funl.SymID]*funl.Frame),
+	}
+	stdFuncs := []std.StdFuncInfo{
+		{
+			Name:   "open",
+			Getter: convGetter(fuvaluez.GetVZOpen),
+		},
+		{
+			Name:   "new-col",
+			Getter: convGetter(fuvaluez.GetVZNewCol),
+		},
+		{
+			Name:   "get-col",
+			Getter: convGetter(fuvaluez.GetVZGetCol),
+		},
+		{
+			Name:   "get-col-names",
+			Getter: convGetter(fuvaluez.GetVZGetColNames),
+		},
+		{
+			Name:   "put-value",
+			Getter: convGetter(fuvaluez.GetVZPutValue),
+		},
+		{
+			Name:   "get-values",
+			Getter: convGetter(fuvaluez.GetVZGetValues),
+		},
+		{
+			Name:   "take-values",
+			Getter: convGetter(fuvaluez.GetVZTakeValues),
+		},
+		{
+			Name:   "update",
+			Getter: convGetter(fuvaluez.GetVZUpdate),
+		},
+		{
+			Name:   "trans",
+			Getter: convGetter(fuvaluez.GetVZTrans),
+		},
+		{
+			Name:   "view",
+			Getter: convGetter(fuvaluez.GetVZView),
+		},
+		{
+			Name:   "del-col",
+			Getter: convGetter(fuvaluez.GetVZDelCol),
+		},
+		{
+			Name:   "close",
+			Getter: convGetter(fuvaluez.GetVZClose),
+		},
+	}
+	err = std.SetSTDFunctions(topFrame, stdModuleName, stdFuncs)
+	return
+}
+
+func main() {
+	retv, err := funl.FunlMainWithArgs(program, []*funl.Item{}, "main", "example.fnl", std.InitSTD)
+	if err != nil {
+		fmt.Println("Error: ", err)
+		return
+	}
+	fmt.Println(fmt.Sprintf("Result is %v", retv))
+}
+```
+
+**example.fnl**:
+
+```
+ns main
+
+import valuez
+import stddbc
+
+import food_reader_module
+
+main = proc()
+	open-ok open-err db = call(valuez.open 'foods'):
+	_ = call(stddbc.assert open-ok open-err)
+
+	col-ok col-err col = call(valuez.new-col db 'food-col'):
+	_ = call(stddbc.assert col-ok col-err)
+
+	_ = call(valuez.put-value col 'Pizza')
+	_ = call(valuez.put-value col 'Pasta')
+	_ = call(valuez.put-value col 'Meatballs')
+
+	all-foods = call(food_reader_module.get-all-foods col)
+	_ = call(valuez.close db)
+
+	all-foods
+end
+
+endns
+```
+
+**food_reader_module.fnl**:
+
+```
+ns food_reader_module
+
+import valuez
+
+get-all-foods = proc(col)	
+	call(valuez.get-values col func(x) true end)
+end
+
+endns
+```
+
+Build and run executable:
+
+```
+$ go build app.go
+$ ./app.exe
+Result is list('Pizza', 'Pasta', 'Meatballs')
+```
+
