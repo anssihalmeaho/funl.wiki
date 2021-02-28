@@ -50,7 +50,7 @@ Running example application prints:
 
 # Embedding FunL source to Go program by using Go 1.16 file embedding
 
-AS Go 1.16 supports embedding static file inclusion to executable it's possible
+As Go 1.16 supports embedding static files to executable it's possible
 to make Go program "shell" for FunL code.
 
 Go program main just initializes modules and goes to execute FunL interpreter.
