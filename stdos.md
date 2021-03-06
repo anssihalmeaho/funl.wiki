@@ -133,7 +133,7 @@ Arguments:
 Format:
 
 ```
-call(stdos.exec 'ls' '-ls') -> list(ok:bool error:string stdout:opaque(bytearray) stderr:opaque(bytearray))
+call(stdos.exec <program:string> <args:string> ...) -> list(ok:bool error:string stdout:opaque(bytearray) stderr:opaque(bytearray))
 ```
 
 Example:
