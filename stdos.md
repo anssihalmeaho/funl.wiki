@@ -180,3 +180,56 @@ list(true, '', 'total 12774
     0 drwxrwxrwx 1 root root        0 maali  6 16:29 tstfwk
 ', '')
 ```
+
+### exec-with
+Similar to **exec** (executes external command).
+
+First argument is map defining options, currently only one option **'stdin'**.
+With 'stdin' user can provide **stdin** data (**bytearray**) to command. 
+
+Returns:
+
+1. status of execution (bool: true if executed ok, false if failed)
+2. text (string) defining error (if failed)
+3. **stdout** as **bytearray**
+4. **stderr** as **bytearray**
+
+type: procedure
+
+Arguments:
+
+1. map containing options (currently just key 'stdin')
+2. program to be executed (string)
+3. arguments to program (string) -> 0...N, optional
+
+Format:
+
+```
+call(stdos.exec-with <options:map> <program:string> <args:string> ...) -> list(ok:bool error:string stdout:opaque(bytearray) stderr:opaque(bytearray))
+```
+
+Example:
+
+```
+ns main
+
+import stdos
+import stdbytes
+
+main = proc()
+	input = call(stdbytes.str-to-bytes 'some input')
+	ok err out errout = call(stdos.exec-with map('stdin' input) 'tr' 'a-z' 'A-Z'):
+	list(
+		ok
+		err
+		call(stdbytes.string out)
+		call(stdbytes.string errout)
+	)
+end
+```
+
+Prints:
+
+```
+list(true, '', 'SOME INPUT', '')
+```
