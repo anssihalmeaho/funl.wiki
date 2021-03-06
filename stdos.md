@@ -112,3 +112,71 @@ Example:
     <sleeping>
     true
 
+### exec
+Executes external command. Program to be executed is 1st argument.
+Optionally there are arguments for program.
+
+Returns:
+
+1. status of execution (bool: true if executed ok, false if failed)
+2. text (string) defining error (if failed)
+3. **stdout** as **bytearray**
+4. **stderr** as **bytearray**
+
+type: procedure
+
+Arguments:
+
+1. program to be executed (string)
+2. arguments to program (string) -> 0...N, optional
+
+Format:
+
+```
+call(stdos.exec 'ls' '-ls') -> list(ok:bool error:string stdout:opaque(bytearray) stderr:opaque(bytearray))
+```
+
+Example:
+
+```
+ns main
+
+import stdos
+import stdbytes
+
+main = proc()
+	ok err out errout = call(stdos.exec 'ls' '-ls'):
+	list(
+		ok
+		err
+		call(stdbytes.string out)
+		call(stdbytes.string errout)
+	)
+end
+
+endns
+```
+
+Prints:
+
+```
+list(true, '', 'total 12774
+    4 -rwxrwxrwx 1 root root     2485 maali  6 13:57 CONTRIBUTING.md
+    4 drwxrwxrwx 1 root root     4096 maali  6 16:29 examples
+    1 -rwxrwxrwx 1 root root      474 maali  6 16:02 exec_koe.fnl
+    4 drwxrwxrwx 1 root root     4096 maali  6 16:29 funl
+12724 -rwxrwxrwx 1 root root 13025624 maali  6 16:29 funla
+    1 -rwxrwxrwx 1 root root       46 elo   21  2020 go.mod
+    4 -rwxrwxrwx 1 root root     3639 elo   21  2020 hellow.png
+    4 -rwxrwxrwx 1 root root     1092 elo   21  2020 LICENSE
+    4 -rwxrwxrwx 1 root root     3672 elo   25  2020 main.go
+    1 -rwxrwxrwx 1 root root      260 elo   21  2020 Makefile
+    0 drwxrwxrwx 1 root root        0 maali  6 16:29 pmap
+    4 -rwxrwxrwx 1 root root     2857 maali  6 13:57 README.md
+    4 drwxrwxrwx 1 root root     4096 maali  6 16:29 std
+    4 drwxrwxrwx 1 root root     4096 maali  6 16:29 stdfun
+    8 -rwxrwxrwx 1 root root     5306 elo   21  2020 tester.fnl
+    4 drwxrwxrwx 1 root root     4096 maali  6 16:29 tst
+    0 drwxrwxrwx 1 root root        0 maali  6 16:29 tstfwk
+', '')
+```
