@@ -27,6 +27,7 @@ There are also standard libraries which are implemented in FunL itself (those ar
 * [stdmeta](https://github.com/anssihalmeaho/funl/wiki/stdmeta)
 * [stdpp](https://github.com/anssihalmeaho/funl/wiki/stdpp)
 * [stdpr](https://github.com/anssihalmeaho/funl/wiki/stdpr)
+* [stdsort](https://github.com/anssihalmeaho/funl/wiki/stdsort)
 
 Standard libraries are taken into use by importing those:
 
