@@ -40,6 +40,39 @@ func(previous-value) -> new-value
 call(stdvar.change <opaque:var-ref> <func>) -> list(<changed-ok:bool> <error-string> <value:new>)
 ```
 
+### change-v2
+Similar to **change** but provides possibility to give additional argument to updating function
+(optional 3rd argument). If additional argument is not given then updating function receives
+only one argument (previous value of **var-ref**).
+
+Also updating function returns list of two items as return value, containing:
+
+1. new value for **var-ref**
+2. returned value from **change-v2** as 4th item in return list
+
+Updating function given as argument is following kind:
+
+```
+func(previous-value <OPTIONAL: additional argument value>) -> list(<new-value> <extra-value>)
+```
+
+change-v2 is following kind of procedure:
+
+```
+call(stdvar.change-v2 <opaque:var-ref> <func> <OPTIONAL: additional-arg>) -> list(<changed-ok:bool> <error-string> <value:new> <value:extra>)
+```
+1st item in return list is **true** if operation succeeded, **false** if failed.
+
+2nd item in return list is string containing error text if operation failed.
+
+3rd item in return list is new value for **var-ref**.
+
+4th item in return list is extra value returned from updating list.
+
+
+**Hint.** See usage examples in test cases `/tst/stdvar_test.fnl`
+
+
 ### set
 Sets referenced value to value given as argument.
 
