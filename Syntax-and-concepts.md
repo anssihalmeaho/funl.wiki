@@ -74,6 +74,7 @@ Expression can be:
 
 Expression can be evaluated and result is value.
 Evaluation is done like this:
+
 Expression | Evaluation method
 ---------- | -----------------
 Symbol | Reading value for symbol from related scope
@@ -82,6 +83,7 @@ Operator call | Operator call is executed and resulting value is result
 
 # Values
 There are following types of values:
+
 Type | Description
 ---- | -----------
 int | integer values, for example 10
