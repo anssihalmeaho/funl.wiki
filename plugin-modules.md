@@ -50,6 +50,14 @@ Example Makefile to build plugin module:
         go clean
         rm -f $(BINARY_NAME)
 
+
+Create go.mod:
+
+```
+go mod init my_ext_module
+go mod tidy
+```
+
 Run the example Makefile:
 
     make
