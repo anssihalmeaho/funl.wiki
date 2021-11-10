@@ -30,7 +30,7 @@ in which **funl.AddExtensionInitializer** should be called to add initializer fu
 for extension module.
 
 ```go
-func AddExtensionInitializer(initializer func() error)
+func AddExtensionInitializer(initializer func(*Interpreter) error)
 ```
 
 Example: _ext.go_:
@@ -46,20 +46,16 @@ func init() {
 	funl.AddExtensionInitializer(initMyExt)
 }
 
-func initMyExt() (err error) {
+func initMyExt(interpreter *funl.Interpreter) (err error) {
 	stdModuleName := "my-extension"
-	topFrame := &funl.Frame{
-		Syms:     funl.NewSymt(),
-		OtherNS:  make(map[funl.SymID]funl.ImportInfo),
-		Imported: make(map[funl.SymID]*funl.Frame),
-	}
+	topFrame := funl.NewTopFrameWithInterpreter(interpreter)
 	stdBytesFuncs := []stdFuncInfo{
 		{
 			Name:   "myproc",
 			Getter: getMyProc,
 		},
 	}
-	err = setSTDFunctions(topFrame, stdModuleName, stdBytesFuncs)
+	err = setSTDFunctions(topFrame, stdModuleName, stdBytesFuncs, interpreter)
 	return
 }
 
