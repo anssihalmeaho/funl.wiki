@@ -30,16 +30,20 @@ func ExternalProcedure(frame *funl.Frame, arguments []funl.Value) (retVal funl.V
 func main() {
 	var err error
 
+	interpreter := funl.NewInterpreter()
+	frame := funl.NewTopFrameWithInterpreter(interpreter)
+	frame.SetInProcCall(true)
+
 	// Initialize FunL standard libraries
-	if err = std.InitSTD(); err != nil {
+	if err = std.InitSTD(interpreter); err != nil {
 		panic(fmt.Errorf("Error in std-lib init (%v)", err))
 	}
-	if err = funl.InitFunSourceSTD(); err != nil {
+	if err = funl.InitFunSourceSTD(interpreter); err != nil {
 		panic(fmt.Errorf("Error in std-lib (fun source) init (%v)", err))
 	}
 
 	// Create server
-	server := std.NewRServer("localhost:9901")
+	server := std.NewRServer(frame, "localhost:9901")
 
 	// Create RPC implementation
 	myExtProc := funl.ExtProcType{Impl: ExternalProcedure}
@@ -77,9 +81,17 @@ endns
 ```
 
 ## Output
+Create go.mod:
+```
+go mod init go_rpc_server
+go mod tidy
+
+go build go_rpc_server
+```
+
 Server output:
 ```
-go run go_rpc_server.go
+./go_rpc_server
 
 ...wait...
 Here in ExternalProcedure, args are: ->  [10 20]
