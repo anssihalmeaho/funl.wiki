@@ -8,7 +8,7 @@ First _funl_ needs to be fetched as Go package:
 FunL interpreted is executed from application code by calling **funl.FunlMainWithArgs**:
 
 ```go
-func FunlMainWithArgs(content string, argsItems []*Item, name, srcFileName string, initSTD func() error) (retValue Value, err error)
+func FunlMainWithArgs(content string, argsItems []*Item, name, srcFileName string, initSTD func(*Interpreter) error) (retValue Value, err error)
 ```
 
 In this call **initSTD** function is called by FunL interpreter to initialize built-in libraries/modules.
@@ -40,6 +40,13 @@ func main() {
 	}
 	fmt.Println(fmt.Sprintf("Result is %v", retv))
 }
+```
+
+Create go.mod:
+
+```
+go mod init embedded_appl
+go mod tidy
 ```
 
 Running example application prints:
@@ -80,8 +87,8 @@ var program string
 //go:embed food_reader_module.fnl
 var mymodule string
 
-func addMyOwnModule() (err error) {
-	return funl.AddFunModToNamespace("food_reader_module", []byte(mymodule))
+func addMyOwnModule(interpreter *funl.Interpreter) (err error) {
+	return funl.AddFunModToNamespace("food_reader_module", []byte(mymodule), interpreter)
 }
 
 func init() {
@@ -95,13 +102,9 @@ func convGetter(inGetter func(string) fuvaluez.FZProc) func(string) std.StdFuncT
 	}
 }
 
-func initMyExt() (err error) {
+func initMyExt(interpreter *funl.Interpreter) (err error) {
 	stdModuleName := "valuez"
-	topFrame := &funl.Frame{
-		Syms:     funl.NewSymt(),
-		OtherNS:  make(map[funl.SymID]funl.ImportInfo),
-		Imported: make(map[funl.SymID]*funl.Frame),
-	}
+	topFrame := funl.NewTopFrameWithInterpreter(interpreter)
 	stdFuncs := []std.StdFuncInfo{
 		{
 			Name:   "open",
@@ -152,7 +155,7 @@ func initMyExt() (err error) {
 			Getter: convGetter(fuvaluez.GetVZClose),
 		},
 	}
-	err = std.SetSTDFunctions(topFrame, stdModuleName, stdFuncs)
+	err = std.SetSTDFunctions(topFrame, stdModuleName, stdFuncs, interpreter)
 	return
 }
 
@@ -213,8 +216,11 @@ endns
 Build and run executable:
 
 ```
-$ go build app.go
-$ ./app.exe
+go mod init app
+go mod tidy
+
+go build app.go
+./app.exe
 Result is list('Pizza', 'Pasta', 'Meatballs')
 ```
 
