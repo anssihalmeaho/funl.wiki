@@ -13,8 +13,10 @@ Module implementation is searched in following ways (in that order):
 2. From module cache (if it's there it's just returned from there)
 3. Search file named "_(module-name).fnl_" in current working directory and all its subdirectories
 4. Search file named "_(module-name).fnl_" in directory read from **FUNLPATH** environment variable and all its subdirectories (if **FUNLPATH** is set)
-5. Search file named "_(module-name).so_" in current working directory and all its subdirectories
-6. Search file named "_(module-name).so_" in directory read from **FUNLPATH** environment variable and all its subdirectories (if **FUNLPATH** is set)
+5. Search file named "_(module-name).fnl_" from any package files (_.fpack_) in current working directory and all its subdirectories
+6. Search file named "_(module-name).fnl_" from any package files (_.fpack_) in directory read from **FUNLPATH** environment variable and all its subdirectories (if **FUNLPATH** is set)
+7. Search file named "_(module-name).so_" in current working directory and all its subdirectories
+8. Search file named "_(module-name).so_" in directory read from **FUNLPATH** environment variable and all its subdirectories (if **FUNLPATH** is set)
 
 By default module name is source file name with "_.fnl_" (or "_.so_") file extension.
 
@@ -58,6 +60,12 @@ After modules are read and loaded interpreter puts those to
 module cache which global storage of modules. Whenever module
 is found from module cache it's used from there and not searched/read
 from file anymore. Module cache is common for all fibers in interpreter.
+
+## Importing from packages
+Several FunL source files can be combined to one package file.
+Imports can be directed to use package file.
+
+See more about [Packages](https://github.com/anssihalmeaho/funl/wiki/packages)
 
 ## Importing with imp -operator
 There's alternative way to import modules by using **imp** -operator.
