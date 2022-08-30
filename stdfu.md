@@ -239,6 +239,32 @@ call(stdfu.merge conflict-handler map(1 2 3 4) map(5 6 7 8) map('a' 'b' 1 3))
 -> map(5 : 6, 7 : 8, 'a' : 'b', 3 : 4, 1 : 2)
 ```
 
+### select-keys
+Creates new map on basis of map given as 1st argument which contains only keys given as a list as 2nd argument.
+
+Non-existing keys in list (2nd argument) does not cause any error (those are just not included in result map).
+
+type: function
+
+Arguments are:
+
+1. source map
+2. list of selected key values
+
+Return value is result map.
+
+Format:
+
+    call(stdfu.select-keys <source:map> <selected-keys:list>) -> <map>
+
+Example:
+
+```
+call(stdfu.select-keys map('name' 'Bob' 'age' 40 'gender' 'male') list('name' 'age'))
+
+-> map('name' : 'Bob', 'age' : 40)
+```
+
 ### group-by
 Creates map by applying grouping function (given as 2nd argument) to map
 key-values or list items (map/list given as 1st argument).
