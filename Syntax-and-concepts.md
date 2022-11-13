@@ -195,6 +195,7 @@ sprintf | Formatting to string
 str | String representation of value
 symval | Returns value represented by symbol name
 try | Catches runtime error
+tryl | Catches runtime error, returns list (ok, error, value)
 type | Returns type of value
 vals | All values of map as list
 while | Similar to call -operator used for tail call optimization
