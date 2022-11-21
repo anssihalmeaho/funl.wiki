@@ -13,6 +13,18 @@ Format:
 
 Return value: true
 
+### printfline
+Formats and writes to standard output.
+Prints newline at the end.
+
+type: procedure
+
+Format:
+
+    call(stdio.printfline <format-string> <arg-1> <args-2> ...) -> true
+
+Return value: true
+
 ### printout
 For each argument formats (using default formatting to string) and 
 writes to standard output.
