@@ -17,6 +17,7 @@ FunL has standard libraries built-in to interpreter.
 * [stdbase64](https://github.com/anssihalmeaho/funl/wiki/stdbase64)
 * [stdvar](https://github.com/anssihalmeaho/funl/wiki/stdvar)
 * [stdrun](https://github.com/anssihalmeaho/funl/wiki/stdrun)
+* [stdlex](https://github.com/anssihalmeaho/funl/wiki/stdlex)
 
 There are also standard libraries which are implemented in FunL itself (those are also built-in to interpreter):
 
