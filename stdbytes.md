@@ -51,7 +51,7 @@ Format:
 Return value: bytearray
 
 ### count
-Returns bumber of bytes in bytearray. Argument is bytearray.
+Returns number of bytes in bytearray. Argument is bytearray.
 
 type: function
 
@@ -60,6 +60,18 @@ Format:
     call(stdbytes.count <bytearray>) -> <int>
 
 Return value: int
+
+### as-list
+Returns list of integer values where each integer value represents
+one byte in bytearray (given as argument).
+
+type: function
+
+Format:
+
+    call(stdbytes.as-list <bytearray>) -> <list>
+
+Return value: list (of integers: value between 0-255)
 
 ### split-by
 Returns list of bytearrays which are result of split operation for
