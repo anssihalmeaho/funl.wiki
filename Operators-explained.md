@@ -390,6 +390,34 @@ Usage:
 
     float(<expr>)
 
+## force
+
+  Evaluates given expression following way:
+  1) if argument is thunk value and not yet evaluated
+     then it's evaluated (and value is stored to thunk)
+  2) if argument is thunk value and already evaluated
+     then evaluated value is returned
+  3) if argument is not thunk -value expression is evaluated
+     and evaluated value returned
+
+  As thunk -value implements memoization it's evaluated
+  at most one time, other attempts to evaluate it return
+  just previously evaluated value (memoization).
+
+  Requires one argument which can be thunk -value or
+  any other expression.
+  Return value is evaluated value.
+
+Example:
+
+    force(defer(mul(2 3))) -> 6
+    force(mul(2 3)) -> 6
+    force(1) -> 1
+
+Usage:
+
+    force(<thunk-value> / <expression>)
+
 ## ge
   Returns true if 1st argument is greater than or equal to 2nd argument (in arithmetic sense),
   false otherwise.
