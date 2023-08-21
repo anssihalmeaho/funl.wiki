@@ -213,7 +213,9 @@ Example:
     defer(mul(2 3)) -> thunk
     force(defer(mul(2 3))) -> 6
 
-Usage: defer(<expression>)
+Usage: 
+
+    defer(<expression>)
 
 
 ## del
