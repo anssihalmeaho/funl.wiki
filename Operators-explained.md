@@ -199,6 +199,22 @@ Usage:
 
     conv(<expr> <expr>)
 
+## defer
+  Returns thunk value which contains given expression (given as argument)
+  and related scope but expression is not evaluated yet.
+  Thunk can be evaluated by applying force -operator for thunk.
+
+  Requires one argument which can be any expression.
+  Return value is thunk -value containing deferred (lazy)
+  evaluation for given expression.
+
+Example:
+  defer(mul(2 3)) -> thunk
+  force(defer(mul(2 3))) -> 6
+
+Usage: defer(<expression>)
+
+
 ## del
   Returns map value based on map given as 1st argument from
   which key-value pair defined by key given as 2nd argument
