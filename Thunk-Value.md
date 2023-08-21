@@ -7,3 +7,8 @@ Thunk is promise to compute something (only) when forced to do that.
 Thunk can be used in pure functions (as well as in impure procedures).
 Thunk is thread-safe.
 
+Operators for thunk:
+
+* **defer**: creates thunk value for given expression
+* **force**: forces evaluation of thunk value
+
