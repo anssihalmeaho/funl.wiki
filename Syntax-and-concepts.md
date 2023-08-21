@@ -143,6 +143,7 @@ case | Matches value and returns corresponding value
 chan | Creates channel
 cond | Multiway conditional expression (multiway if)
 conv | Type conversion
+defer | Creates thunk value from given expression
 del | Deletes value from map (new map returned)
 dell | Similar to del (check help for details)
 div | Arithmetic division
@@ -153,6 +154,7 @@ eval | Evaluates expressions (given as string) to value
 extend | Concatenates several lists to one
 find | Finds item in list or string
 float | Constructs float value
+force | Forces evaluation of thunk value
 ge | Greater than or equal comparison
 get | Gets value for given key from map
 getl | Similar to get (check help for details)
