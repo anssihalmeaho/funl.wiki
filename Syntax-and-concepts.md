@@ -97,7 +97,7 @@ list | immutable sequential list collection
 channel | channel value
 external procedure | procedure or function implemented with Go
 opaque value | transparent value which implementation is visible in external procedure
-thunk value | on-need evaluated expression (and related scope), caches evaluated value
+thunk value | on-demand evaluated expression (and related scope), caches evaluated value
 
 ## Arithmetic types: int / float
 [Arithmetic values](https://github.com/anssihalmeaho/funl/wiki/Aritchmetic-types)
