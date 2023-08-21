@@ -209,8 +209,8 @@ Usage:
   evaluation for given expression.
 
 Example:
-  defer(mul(2 3)) -> thunk
-  force(defer(mul(2 3))) -> 6
+    defer(mul(2 3)) -> thunk
+    force(defer(mul(2 3))) -> 6
 
 Usage: defer(<expression>)
 
