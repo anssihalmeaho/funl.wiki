@@ -233,7 +233,7 @@ Example:
     del(map(1 2 3 4) 3) -> map(1 : 2)
     del(map(1 2 3 4) 9) -> Runtime error:  del: key not found
 
-Usage: 
+Usage:
 
     del(<map> <key>)
 
