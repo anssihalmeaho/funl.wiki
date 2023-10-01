@@ -4,8 +4,8 @@ Global level namespace is defined like:
 
     ns <symbol>
     
-    <import-definition / let-definition>
-    <import-definition / let-definition>
+    <import-definition / let-definition / oper-call-expression>
+    <import-definition / let-definition / oper-call-expression>
     ...
     
     endns
@@ -51,6 +51,10 @@ Let definition evaluates expression and assigns result value to symbol in curren
     <symbol> = <expression>
 
 No other let definition with same symbol can exist in same scope.
+
+# Operator call expressions
+
+Expression which are operator calls are allowed in global level of module.
 
 # Symbol
 Symbol consists of alphanumeric characters and in addition "_" and "-" characters.
