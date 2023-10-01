@@ -19,7 +19,7 @@ Example:
     
     endns
 
-Expression which are operator calls are allowed in global level of module.
+Expressions which are operator calls are allowed in global level of module.
 
 # Import definitions
 Import brings other module/namespace visible to current namespace.
