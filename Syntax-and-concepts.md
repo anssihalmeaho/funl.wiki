@@ -263,6 +263,19 @@ Examples:
     _ = print('v has value ' v)
     myfunc = func(a _ c) plus(a c) end
 
+## operator call expressions in namespace
+
+There can be several expressions in global namespace or in function/procedure namespace.
+In func/proc only **last expression** is function body (it's evaluated to return value), 
+other expressions are interpreted as let-definitions to **blank symbol** (_).
+
+This is mostly useful in procedures where writing let definitions with
+blank symbol (_) can be avoided by just writing the (operator call) expression.
+Other usage is when adding some **print** -operator calls to code (also in functions).
+
+These "other expressions" need to be operator calls (not values or symbols).
+Parser transforms those expressions to let-expressions for **blank symbol** (_).
+
 # Comments
 There are two ways for commenting in code:
 * line comments
