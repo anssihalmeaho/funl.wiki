@@ -263,7 +263,7 @@ Examples:
     _ = print('v has value ' v)
     myfunc = func(a _ c) plus(a c) end
 
-## operator call expressions in namespace
+## Operator call expressions in namespace
 
 There can be several expressions in global namespace or in function/procedure namespace.
 In func/proc only **last expression** is function body (it's evaluated to return value), 
