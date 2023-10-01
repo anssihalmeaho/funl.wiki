@@ -8,13 +8,17 @@ Functions and procedures are first class values in FunL. Functions and procedure
 * arguments (symbols are assigned to namespace)
 * scope (namespace hierarchy which is assigned to func/proc value at runtime)
 
+Function and procedure can contain many expressions but only last expression is
+interpreted as body. Other expressions are interpreted as let-definitions to **blank symbol** (_).
+Other expressions can only be operator calls (not values or symbols).
+
 Function/procedure values are always closures as value contains its surrounding scope (referencing environment).
 
 Syntax of function:
 
     func(<argument> <argument> ...)
-      <import-definition / let-definition>
-      <import-definition / let-definition>
+      <import-definition / let-definition / oper-call-expression>
+      <import-definition / let-definition / oper-call-expression>
       ...
 
       <function body : expression>
@@ -25,8 +29,8 @@ Procedure is syntactically similar to function but _func_ keyword is replaced wi
 Syntax of procedure:
 
     proc(<argument> <argument> ...)
-      <import-definition / let-definition>
-      <import-definition / let-definition>
+      <import-definition / let-definition / oper-call-expression>
+      <import-definition / let-definition / oper-call-expression>
       ...
 
       <procedure body : expression>
@@ -50,7 +54,7 @@ Example of procedure:
       ret-value = call(mymodule.some-function p1 p2)
       
       import stdio
-      _ = call(stdio.printf 'this can be done only from procedure: %v\n' ret-value)
+      call(stdio.printf 'this can be done only from procedure: %v\n' ret-value)
       
       sprintf('result = %s' str(ret-value))  # this is function body
     end
