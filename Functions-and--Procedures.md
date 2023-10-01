@@ -5,6 +5,7 @@ Functions and procedures are first class values in FunL. Functions and procedure
 * namespace (func/proc forms namespace of its own), consisting of
     * imports
     * let-definitions 
+    * operator call expressions 
 * arguments (symbols are assigned to namespace)
 * scope (namespace hierarchy which is assigned to func/proc value at runtime)
 
