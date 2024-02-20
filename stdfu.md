@@ -585,3 +585,55 @@ Same as **pre-decorate** but allows procedure being decorated also.
 ### p-post-decorate
 Same as **post-decorate** but allows procedure being decorated also.
 
+### write-if-found
+Returns map which is based on map given as 1st argument to which
+key-values from 2nd argument map are overwritten for keys which already exist.
+
+type: function
+
+Format:
+
+    call(stdfu.write-if-found <base-map> <delta-map>) -> <map>
+
+Example: 
+
+```
+call(stdfu.write-if-found map('A' 1 'B' 2) map('B' 3 'C' 4))
+-> map('A' : 1, 'B' : 3)
+```
+
+### write-all
+Returns map which is based on map given as 1st argument to which
+key-values from 2nd argument map are written.
+
+type: function
+
+Format:
+
+    call(stdfu.write-all <base-map> <delta-map>) -> <map>
+
+Example: 
+
+```
+call(stdfu.write-all map('A' 1 'B' 2) map('B' 3 'C' 4))
+-> map('C' : 4, 'B' : 3, 'A' : 1)
+```
+
+### write-if-not-found
+Returns map which is based on map given as 1st argument to which
+key-values from 2nd argument map are written for keys which
+don't exist yet.
+
+type: function
+
+Format:
+
+    call(stdfu.write-if-not-found <base-map> <delta-map>) -> <map>
+
+Example: 
+
+```
+call(stdfu.write-if-not-found map('A' 1 'B' 2) map('B' 3 'C' 4))
+-> map('C' : 4, 'B' : 2, 'A' : 1)
+```
+
