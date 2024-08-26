@@ -53,3 +53,24 @@ Hello Bob !
 Bye Bye Bob
 'none'
 ```
+
+### backtrace
+Returns current function/procedure call chain as list.
+No arguments are given.
+
+Each item in list is map which consists of:
+
+* 'file': source file name (string)
+* 'line': line number where func/proc definition starts (int)
+* 'args': list of arguments (list)
+
+Format:
+
+```
+call(stdrun.backtrace) -> list (of maps)
+```
+
+
+
+
+
