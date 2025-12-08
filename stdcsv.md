@@ -38,12 +38,22 @@ Returned list contains
 ### write-all
 Converts list of lines given as argument to CSV formatted bytearray.
 Each line is list which contains fields (strings) in order.
+Optionally options map can be given as 2nd argument.
+
+Option map may contain following options:
+
+| Key | Value |
+| --- | ----- |
+| 'comma' |  field delimiter string (by default ',') |
+| 'useCRLF' | if true, ends each output line with \r\n instead of \n |
 
 type: function
 
 Format:
 
 `call(stdcsv.write-all list:lines) -> list(is-ok error-description opaque:bytearray)`
+
+`call(stdcsv.write-all list:lines options:map) -> list(is-ok error-description opaque:bytearray)`
 
 Return value: list
 
