@@ -7,12 +7,25 @@ Implements conversion to/from CSV formatted data ([RFC 4180](https://rfc-editor.
 ### read-all
 Converts CSV formatted data given as argument (opaque bytearray) to list of lines.
 Each line is list which contains fields (strings) in order.
+Optionally options map can be given as 2nd argument.
+
+Option map may contain following options:
+
+| Key | Value |
+| --- | ----- |
+| 'comma' |  field delimiter string (by default ',') |
+| 'comment' | lines beginning with the comment character (string) without preceding whitespace are ignored |
+| 'lazyquotes' | if true, a quote may appear in an unquoted field and a non-doubled quote may appear in a quoted field |
+| 'trim-leading-space' | if true, leading white space in a field is ignored. This is done even if the field delimiter is white space. |
 
 type: function
 
 Format:
 
 `call(stdcsv.read-all opaque:bytearray) -> list(is-ok error-description list:lines)`
+
+`call(stdcsv.read-all opaque:bytearray options:map) -> list(is-ok error-description list:lines)`
+
 
 Return value: list
 
