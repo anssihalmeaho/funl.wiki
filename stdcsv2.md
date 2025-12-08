@@ -11,16 +11,21 @@ type: function
 
 Format:
 
-``call(stdcsv2.lines-to-maps list:lines) -> list: maps``
+`call(stdcsv2.lines-to-maps list:lines) -> list: maps`
 
 ### csv-to-maps
 Converts bytearray given as argument to list of maps.
+
+Optionally options map can be given as 2nd argument 
+(see [stdcsv](https://github.com/anssihalmeaho/funl/wiki/stdcsv) for options map contents).
 
 type: function
 
 Format:
 
 `call(stdcsv2.csv-to-maps opaque:bytearray) -> list(is-ok error-description list:maps)`
+
+`call(stdcsv2.csv-to-maps opaque:bytearray options:map) -> list(is-ok error-description list:maps)`
 
 Return value: list
 
@@ -46,11 +51,16 @@ Return value: list
 Converts given list of maps (given as 2nd argument) to CSV formatted bytearray.
 Order of fields is determined from given header list (1st argument).
 
+Optionally options map can be given as 3rd argument 
+(see [stdcsv](https://github.com/anssihalmeaho/funl/wiki/stdcsv) for options map contents).
+
 type: function
 
 Format:
 
 `call(stdcsv2.maps-to-csv header maps) -> list(is-ok error-description opaque:bytearray)`
+
+`call(stdcsv2.maps-to-csv header maps options:map) -> list(is-ok error-description opaque:bytearray)`
 
 Return value: list
 
