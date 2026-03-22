@@ -19,6 +19,7 @@ FunL has standard libraries built-in to interpreter.
 * [stdrun](https://github.com/anssihalmeaho/funl/wiki/stdrun)
 * [stdlex](https://github.com/anssihalmeaho/funl/wiki/stdlex)
 * [stdcsv](https://github.com/anssihalmeaho/funl/wiki/stdcsv)
+* [stduuid](https://github.com/anssihalmeaho/funl/wiki/stduuid)
 
 There are also standard libraries which are implemented in FunL itself (those are also built-in to interpreter):
 
