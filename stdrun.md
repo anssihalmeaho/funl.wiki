@@ -86,5 +86,32 @@ Return value is list:
 2. error description if failed
 3. return value 
 
+### run-sub-package
+Runs new sub-interpreter for given package (package file name given as 1st argument).
+Optionally argument list can be given to started **main** (optional 2nd argument).
 
+```
+call(stdrun.run-sub-package <package-file-name:string> <optional:args:list>) -> list(ok:bool error:string return-value)
+```
+
+Return value is list:
+
+1. **true** if success, **false** if failed
+2. error description if failed
+3. return value 
+
+### run-sub-pack-raw
+Runs new sub-interpreter for given package **data** (tar format).
+First argument is name which is used as "file name", raw package data (as opaque byte-array) is given as 2nd argument.
+Optionally argument list can be given to started **main** (optional 3rd argument).
+
+```
+call(stdrun.run-sub-pack-raw <file-name:string> <raw-data:opaque-byte-array> <optional:args:list>) -> list(ok:bool error:string return-value)
+```
+
+Return value is list:
+
+1. **true** if success, **false** if failed
+2. error description if failed
+3. return value 
 
