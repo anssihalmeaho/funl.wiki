@@ -70,7 +70,21 @@ Format:
 call(stdrun.backtrace) -> list (of maps)
 ```
 
+### run-sub
+Runs new sub-interpreter for given source file name (1st argument).
+Optionally argument list can be given to started **main** (optional 2nd argument).
 
+Format:
+
+```
+call(stdrun.run-sub <source-file:string> <optional:args:list>) -> list(ok:bool error:string return-value)
+```
+
+Return value is list:
+
+1. **true** if success, **false** if failed
+2. error description if failed
+3. return value 
 
 
 
