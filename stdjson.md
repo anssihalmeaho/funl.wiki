@@ -81,3 +81,17 @@ Example:
     
     -> list(true, '', map('key1' : list(10, opaque(json-null), map('key2' : 'abc')), 'key-2' : false))
 
+### pretty
+Pretty prints given JSON as string.
+JSON (argument) can be given as string or as opaque bytearray.
+
+type: function
+
+Format:
+
+```
+call(stdjson.pretty <JSON string OR opaque-bytearray>) -> string
+```
+
+Return value is pretty-printed JSON as string.
+
