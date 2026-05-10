@@ -21,6 +21,7 @@ FunL has standard libraries built-in to interpreter.
 * [stdcsv](https://github.com/anssihalmeaho/funl/wiki/stdcsv)
 * [stduuid](https://github.com/anssihalmeaho/funl/wiki/stduuid)
 * [stdcal](https://github.com/anssihalmeaho/funl/wiki/stdcal)
+* [stdrand](https://github.com/anssihalmeaho/funl/wiki/stdrand)
 
 There are also standard libraries which are implemented in FunL itself (those are also built-in to interpreter):
 
