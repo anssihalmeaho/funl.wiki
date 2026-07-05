@@ -516,16 +516,23 @@ Usage:
   Evaluates 1st argument and based on value evaluates eiher 2nd
   or 3rd argument. It's assumed that 1st argument evalutes to
   boolean value:
-  * true: 2nd argument is evaluated and returned as value
-  * false: 3rd argument is evaluated and returned as value
+    - true: 2nd argument is evaluated and returned as value
+    - false: 3rd argument is evaluated and returned as value
 
-  Number of arguments need to be 3.
+  Number of arguments need to be 3 or 2.
+
+  2 arguments case:
+  If number of arguments is 2 then 1st is condition and if
+  condition is true then 2nd argument is evaluated.
+  If condition evalutes to false then false is returned as value.
+
   Return value is evaluated value of either 2nd or 3rd argument
-  expression.
+  expression (or false in 2 arguments case and condition being false).
 
 Usage: 
 
     if(<condition-expression> <expr-1> <expr-2>)
+    if(<condition-expression> <expr-1>)
 
 ## imp
   Imports module by using operator imp.
