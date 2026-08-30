@@ -192,6 +192,7 @@ put | Puts key-value pair to map
 recv | Receives value from channel
 recwith | Receives value from channel with options-map
 rest | Rest of the list (excluding head)
+return | Returns from function/procedure call with given value
 reverse | List in reverse order
 rrest | List without its last item
 select | Receives input value from any of several channels
