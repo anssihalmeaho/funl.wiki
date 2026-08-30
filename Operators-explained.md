@@ -971,6 +971,16 @@ Usage:
 
     rest(<list-expr>)
 
+## return
+  Returns from function/procedure call with evaluated value of given argument.
+  Stops evaluation of remaining let-definitions and function/procedure body
+  and function/procedure returns with value given as argument.
+  It can be used also with while -operator to stop iteration and return value from function/procedure.
+
+Usage: 
+
+    return(<value>)
+
 ## reverse
   Returns list given as argument in reverse order.
 
