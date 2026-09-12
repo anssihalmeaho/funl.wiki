@@ -2,6 +2,10 @@
 # stdstr
 String manipulation services.
 
+## Values
+
+**stdstr.quote** value is string which contains single quote character (').
+
 ## Functions
 
 ### lowercase
